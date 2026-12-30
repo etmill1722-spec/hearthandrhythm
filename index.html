@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearth &amp; Rhythm — Family Home Cleaning &amp; Schedule System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --linen: #F6F1E9;
+      --cream: #FFFDF9;
+      --terracotta: #C46B48;
+      --terracotta-soft: #F7E8E1;
+      --sage: #6B8269;
+      --sage-dark: #4F644D;
+      --sage-soft: #E9F0E8;
+      --ochre: #D4A359;
+      --ochre-soft: #FBF3E3;
+      --clay: #B8836B;
+      --clay-soft: #F5EAE4;
+      --slate: #5C7C82;
+      --slate-soft: #E6EFF1;
+      --espresso: #2E2620;
+      --muted-text: #73685E;
+      --border: #E6DDD0;
+      --shadow-sm: 0 2px 8px rgba(46, 38, 32, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(46, 38, 32, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--linen);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Layout Helpers */
+    .container { max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 18px; }
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .gap-3 { gap: 14px; }
+    .gap-4 { gap: 20px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .hidden { display: none !important; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mt-4 { margin-top: 24px; }
+    .mb-2 { margin-bottom: 12px; }
+    .text-xs { font-size: 0.76rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-muted { color: var(--muted-text); }
+    .font-bold { font-weight: 700; }
+    .font-semi { font-weight: 600; }
+
+    /* Header & Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-top {
+      padding: 12px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: var(--cream); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; box-shadow: var(--shadow-sm);
+    }
+    .brand h1 { font-size: 1.35rem; line-height: 1.15; }
+    .brand p { font-size: 0.74rem; color: var(--muted-text); }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      font-size: 0.8rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--cream); color: var(--espresso);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: var(--linen); border-color: #D2C6B5; }
+    .btn-primary { background: var(--sage); color: var(--cream); border-color: var(--sage); }
+    .btn-primary:hover { background: var(--sage-dark); border-color: var(--sage-dark); }
+    .btn-accent { background: var(--terracotta); color: var(--cream); border-color: var(--terracotta); }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-soft-sage { background: var(--sage-soft); color: var(--sage-dark); border-color: rgba(107, 130, 105, 0.35); }
+    .btn-soft-terra { background: var(--terracotta-soft); color: var(--terracotta); border-color: rgba(196, 107, 72, 0.35); }
+    .btn-soft-ochre { background: var(--ochre-soft); color: #8A611C; border-color: rgba(212, 163, 89, 0.45); }
+    .btn-sm { padding: 5px 10px; font-size: 0.74rem; border-radius: 8px; }
+    .btn-active-asthma { background: var(--terracotta-soft); color: var(--terracotta); border-color: var(--terracotta); }
+    .btn-active-kid { background: var(--ochre-soft); color: #8A611C; border-color: var(--ochre); }
+
+    /* Primary Tab Bar */
+    .tab-bar {
+      display: flex; gap: 4px; overflow-x: auto; padding-bottom: 0;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 10px 16px; font-size: 0.84rem; font-weight: 600;
+      color: var(--muted-text); border-bottom: 2.5px solid transparent;
+      white-space: nowrap; transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--espresso); }
+    .tab-btn.active { color: var(--sage-dark); border-bottom-color: var(--sage); }
+
+    /* Cards & Surfaces */
+    main { flex: 1; padding: 22px 0 40px; }
+    .card {
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-soft {
+      background: var(--linen); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 14px 16px;
+    }
+
+    /* Family Day Mode Control Panel */
+    .family-mode-panel {
+      background: #FAF6EF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .mode-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--cream); color: var(--espresso);
+      transition: all 0.15s ease;
+    }
+    .mode-pill:hover { transform: translateY(-1px); border-color: #C7B9A5; }
+    .mode-pill.active { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .balance-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 600;
+      background: var(--cream); border: 1px solid var(--border);
+    }
+    .intensity-track {
+      height: 7px; width: 110px; background: var(--linen);
+      border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .intensity-fill {
+      height: 100%; border-radius: 999px; transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-today { background: var(--terracotta); color: var(--cream); }
+    .badge-p1 { background: var(--espresso); color: var(--cream); }
+    .badge-p2 { background: var(--sage-soft); color: var(--sage-dark); }
+    .badge-p3 { background: var(--ochre-soft); color: #8A611C; }
+    .badge-power { background: var(--terracotta-soft); color: var(--terracotta); border: 1px solid rgba(196,107,72,0.35); }
+    .badge-host { background: var(--sage-soft); color: var(--sage-dark); border: 1px solid rgba(107,130,105,0.4); }
+    .badge-mom { background: var(--terracotta-soft); color: var(--terracotta); border: 1px solid rgba(196,107,72,0.3); }
+    .badge-dad { background: var(--slate-soft); color: var(--slate); border: 1px solid rgba(92,124,130,0.3); }
+    .badge-9yo { background: var(--sage-soft); color: var(--sage-dark); border: 1px solid rgba(107,130,105,0.35); }
+    .badge-4yo { background: var(--ochre-soft); color: #8A611C; border: 1px solid rgba(212,163,89,0.45); }
+
+    /* Week Strip */
+    .week-strip {
+      display: grid; grid-template-columns: repeat(7, minmax(90px, 1fr));
+      gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .day-pill {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 10px 8px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border); background: var(--cream);
+      transition: all 0.16s; text-align: center; position: relative;
+    }
+    .day-pill:hover { border-color: var(--sage); background: var(--sage-soft); }
+    .day-pill.is-today:not(.selected) {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+    .day-pill.selected {
+      border-color: var(--sage-dark); background: var(--sage); color: var(--cream);
+      box-shadow: var(--shadow-sm);
+    }
+    .day-pill.selected .text-muted { color: rgba(255,253,249,0.85); }
+    .today-dot {
+      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--terracotta); margin-left: 3px; vertical-align: middle;
+    }
+    .day-pill.selected .today-dot { background: var(--ochre-soft); }
+
+    /* Task Item */
+    .task-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); background: #FCF9F4;
+      transition: all 0.15s;
+    }
+    .task-row:hover { border-color: #CFC3B2; }
+    .task-row.done { opacity: 0.65; background: var(--linen); }
+    .task-row.done .task-title { text-decoration: line-through; color: var(--muted-text); }
+    .task-row.power-extra { border-left: 3px solid var(--terracotta); }
+    .task-row.host-extra { border-left: 3px solid var(--sage); }
+    .task-check {
+      width: 24px; height: 24px; min-width: 24px; border-radius: 8px;
+      border: 2px solid #B9ADA0; background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--cream); margin-top: 1px; transition: all 0.15s;
+    }
+    .task-check.checked { background: var(--sage); border-color: var(--sage); }
+
+    /* Kid View Mode */
+    body.kid-mode .task-check { width: 34px; height: 34px; min-width: 34px; border-radius: 12px; font-size: 1.1rem; border-width: 3px; }
+    body.kid-mode .task-title { font-size: 1.05rem; font-weight: 600; }
+    body.kid-mode .lane-kid { border-width: 2px; border-color: var(--ochre); box-shadow: 0 6px 20px -6px rgba(212,163,89,0.28); }
+
+    /* Tooltip */
+    .surface-tip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 6px; font-size: 0.7rem;
+      background: var(--cream); border: 1px solid var(--border); color: var(--muted-text);
+      cursor: help; position: relative;
+    }
+
+    /* Form Controls */
+    .input, .select {
+      width: 100%; padding: 8px 11px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--cream);
+      font-size: 0.84rem; color: var(--espresso);
+    }
+    .input:focus, .select:focus { outline: none; border-color: var(--sage); }
+    label.field-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted-text); margin-bottom: 4px; }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 10px; background: var(--linen); border-radius: 999px;
+      overflow: hidden; border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%; background: var(--sage); border-radius: 999px; transition: width 0.35s ease;
+    }
+
+    /* Heat-Map */
+    .hm-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .hm-cell {
+      aspect-ratio: 1; border-radius: 6px; font-size: 0.68rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--linen); color: var(--espresso); border: 1px solid transparent;
+      transition: transform 0.12s;
+    }
+    .hm-cell:hover { transform: scale(1.1); border-color: var(--espresso); z-index: 2; }
+    .hm-lvl-1 { background: #DCE6DA; color: var(--sage-dark); }
+    .hm-lvl-2 { background: #A7BEA5; color: var(--cream); }
+    .hm-lvl-3 { background: var(--sage); color: var(--cream); }
+    .hm-saved { background: var(--ochre-soft); color: #8A611C; border-color: rgba(212,163,89,0.5); }
+    .hm-today { outline: 2px solid var(--terracotta); outline-offset: -1px; font-weight: 800; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(46, 38, 32, 0.45);
+      backdrop-filter: blur(3px); z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; width: 100%; max-width: 560px;
+      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-md);
+    }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed; bottom: 20px; right: 20px; z-index: 80;
+      display: flex; flex-direction: column; gap: 8px; max-width: 360px;
+    }
+    .toast {
+      padding: 10px 16px; border-radius: 14px; font-size: 0.8rem; font-weight: 600;
+      background: var(--espresso); color: var(--cream); box-shadow: var(--shadow-md);
+      animation: fadeUp 0.2s ease;
+    }
+    .toast.sage { background: var(--sage-dark); }
+    .toast.terra { background: var(--terracotta); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Guarantee Banner */
+    .guarantee-banner {
+      background: var(--sage-soft); border: 1px solid rgba(107,130,105,0.4);
+      color: var(--sage-dark); border-radius: var(--radius-md);
+      padding: 12px 16px; font-size: 0.82rem; display: flex; align-items: center; gap: 10px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+
+    /* Print Fridge Sheet */
+    .print-only { display: none; }
+    @media print {
+      body { background: #FFF !important; color: #000 !important; }
+      header, footer, .no-print, #toast-wrap, .modal-backdrop { display: none !important; }
+      .print-only { display: block !important; }
+      .card { box-shadow: none !important; border: 1px solid #CCC !important; break-inside: avoid; margin-bottom: 12px; }
+      main { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast-wrap" class="no-print"></div>
+
+  <!-- HEADER -->
+  <header class="no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🌿</div>
+          <div>
+            <h1>Hearth &amp; Rhythm <span id="hdr-year" style="color:var(--sage)"></span></h1>
+            <p>1,365 sq ft · Live Date Sync · Dynamic Family Workload &amp; Independent Lanes</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-asthma" class="btn" onclick="toggleAsthmaMode()" title="Swap dusty or strenuous tasks for 9-year-old">
+            🌬️ Asthma Mode: <strong id="lbl-asthma">Standard</strong>
+          </button>
+          <button id="btn-kid" class="btn" onclick="toggleKidMode()" title="Larger checkboxes, playful icons & confetti">
+            ✨ Kid View: <strong id="lbl-kid">Off</strong>
+          </button>
+          <button class="btn" onclick="window.print()" title="Print weekly fridge sheet">🖨️ Print</button>
+          <button class="btn" onclick="openBackupModal()" title="Backup or restore your family data">💾 Backup</button>
+        </div>
+      </div>
+
+      <!-- PRIMARY TABS -->
+      <nav class="tab-bar">
+        <button class="tab-btn" id="tab-daily" onclick="switchTab('daily')">📋 Daily Checklist</button>
+        <button class="tab-btn" id="tab-schedules" onclick="switchTab('schedules')">🗓️ Schedules &amp; Day Modes</button>
+        <button class="tab-btn" id="tab-deep" onclick="switchTab('deep')">🧹 Deep Cleans &amp; Resets</button>
+        <button class="tab-btn" id="tab-heatmap" onclick="switchTab('heatmap')">📅 Year Heat-Map</button>
+        <button class="tab-btn" id="tab-home" onclick="switchTab('home')">🏡 Home &amp; Surface Care</button>
+        <button class="tab-btn" id="tab-rewards" onclick="switchTab('rewards')">⭐ Family Rewards</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <div class="print-only mb-2" style="border-bottom:1px solid #CCC; padding-bottom:8px;">
+      <h1 style="font-size:1.4rem;">Hearth &amp; Rhythm — Family Fridge Sheet</h1>
+      <p id="print-subtitle" class="text-xs"></p>
+    </div>
+
+    <section id="view-daily"></section>
+    <section id="view-schedules" class="hidden"></section>
+    <section id="view-deep" class="hidden"></section>
+    <section id="view-heatmap" class="hidden"></section>
+    <section id="view-home" class="hidden"></section>
+    <section id="view-rewards" class="hidden"></section>
+  </main>
+
+  <footer class="container no-print" style="padding:20px 18px; text-align:center; border-top:1px solid var(--border); font-size:0.75rem; color:var(--muted-text);">
+    Hearth &amp; Rhythm · Tailored for your 1,365 sq ft home · Automatically synced to your device's local date; all progress saved locally.
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. CORE CONFIGURATION: FAMILY, ROOMS, DAY MODES, DEEP CLEANS, REWARDS
+     *************************************************************************/
+    // Preserves existing localStorage key so no prior tasks, schedules, or history are lost
+    const STORAGE_KEY = 'hearth_rhythm_2027_v2_independent';
+
+    const MEMBERS = [
+      { id: 'mom', name: 'Mom', short: 'Mom', avatar: '🌿', color: '#C46B48', soft: '#F7E8E1', badgeClass: 'badge-mom', isKid: false },
+      { id: 'dad', name: 'Dad', short: 'Dad', avatar: '🌲', color: '#5C7C82', soft: '#E6EFF1', badgeClass: 'badge-dad', isKid: false },
+      { id: '9yo', name: '9-Year-Old', short: '9yo', avatar: '🌻', color: '#6B8269', soft: '#E9F0E8', badgeClass: 'badge-9yo', isKid: true, asthma: true },
+      { id: '4yo', name: '4-Year-Old', short: '4yo', avatar: '🌸', color: '#D4A359', soft: '#FBF3E3', badgeClass: 'badge-4yo', isKid: true }
+    ];
+    const MEMBER_MAP = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
+
+    // Balanced target task ceilings per member for each workload tier
+    const WORKLOAD_TARGETS = {
+      free:     { mom: 0, dad: 0, '9yo': 0, '4yo': 0, label: 'Zero Chores',       intensity: 0   },
+      recovery: { mom: 1, dad: 1, '9yo': 1, '4yo': 1, label: 'Ultra-Gentle',      intensity: 12  },
+      mvc:      { mom: 1, dad: 1, '9yo': 1, '4yo': 1, label: 'Light / Essential', intensity: 22  },
+      p1:       { mom: 2, dad: 2, '9yo': 2, '4yo': 2, label: 'Rest / Core Only',  intensity: 40  },
+      host:     { mom: 3, dad: 3, '9yo': 2, '4yo': 2, label: 'Guest-Ready',       intensity: 55  },
+      p1p2:     { mom: 3, dad: 3, '9yo': 3, '4yo': 3, label: 'Moderate',          intensity: 65  },
+      full:     { mom: 4, dad: 4, '9yo': 3, '4yo': 3, label: 'Balanced Standard', intensity: 76  },
+      power:    { mom: 6, dad: 6, '9yo': 5, '4yo': 4, label: 'High-Output Power', intensity: 100 }
+    };
+
+    const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const DAY_FULL  = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const WEEK_THEMES = [
+      'Kitchen & Main Floors',
+      'Bathrooms (Linoleum-Safe)',
+      'Bedrooms & Allergen Bedding',
+      'Stairs, Landing & Sun Room',
+      'Fridge Reset & Family Blitz',
+      'Laundry, Basement & Deep Clean',
+      'Sunday Reset & Prep'
+    ];
+
+    // Built-in Day Modes (Presets) with true family-wide workload control
+    const PRESET_DAY_MODES = [
+      { id: 'free',     name: 'Free Day',             emoji: '🎉', color: '#D4A359', soft: '#FBF3E3', workload: 'free',     protectsStreak: true,  summary: '0 tasks / family', desc: 'Total chore-free day for everyone; streak automatically protected.' },
+      { id: 'sick',     name: 'Sick / Recovery Day',  emoji: '🫖', color: '#B8836B', soft: '#F5EAE4', workload: 'recovery', protectsStreak: true,  summary: '4 gentle tasks (~17m)', desc: '1 ultra-gentle, asthma-safe comfort task per person; shifts P2 routine.' },
+      { id: 'light',    name: 'Light / MVC Day',      emoji: '🛡️', color: '#5C7C82', soft: '#E6EFF1', workload: 'mvc',      protectsStreak: true,  summary: '4 essential tasks (~23m)', desc: '1 top-priority Minimum Viable Clean task per person; shifts P2/P3.' },
+      { id: 'rest',     name: 'Rest Day',             emoji: '☕', color: '#B8836B', soft: '#F5EAE4', workload: 'p1',       protectsStreak: true,  summary: '8 core P1 tasks (~45m)', desc: '2 core P1 essentials per person; shifts heavier P2 chores to a fuller day.' },
+      { id: 'host',     name: 'Gathering / Host Day', emoji: '🏡', color: '#6B8269', soft: '#E9F0E8', workload: 'host',     protectsStreak: true,  summary: '10 guest-zone tasks (~68m)', desc: 'Focuses all 4 lanes on Kitchen, Downstairs Bath, TV/Living & Entry prep.' },
+      { id: 'standard', name: 'Standard Day',         emoji: '☀️', color: '#6B8269', soft: '#E9F0E8', workload: 'full',     protectsStreak: false, summary: '14 balanced tasks (~102m)', desc: 'Balanced daily rhythm: Mom/Dad 4 tasks, 9yo/4yo 3 age-fit tasks.' },
+      { id: 'power',    name: 'Power / Catch-Up Day', emoji: '⚡', color: '#C46B48', soft: '#F7E8E1', workload: 'power',    protectsStreak: false, summary: '21 high-output tasks (~172m)', desc: 'Full routine + shifted chores + Monthly Focus & Deep-Clean expansion.' },
+      { id: 'travel',   name: 'Travel / Away Day',    emoji: '🧳', color: '#5C7C82', soft: '#E6EFF1', workload: 'free',     protectsStreak: true,  summary: '0 tasks / away', desc: 'All home chores paused while away; streaks stay protected.' }
+    ];
+
+    const ROOMS = [
+      { id: 'kitchen', name: 'Kitchen', icon: '🍳', traffic: 'High', surface: 'Split: Old Hardwood (Dining) + Wood-Look Vinyl (Prep)',
+        dos: 'Old Hardwood dining half: damp microfiber mop + pH-neutral wood cleaner (never soak). Vinyl prep half: gentle vinyl-safe cleaner.',
+        donts: 'No steam mops, no soaking water on old wood, no abrasive scrubbers on vinyl.',
+        asthma: 'Use fragrance-free sprays & run range hood while cooking.' },
+      { id: 'tv', name: 'TV Room', icon: '🛋️', traffic: 'High', surface: 'Old Hardwood',
+        dos: 'Dry microfiber dust mop + lightly damp wood cleaner; keep felt pads under furniture.',
+        donts: 'No beater-bar vacuuming, no wet mopping or vinegar soaking.',
+        asthma: 'Damp microfiber cloth on consoles & shelves to trap dust.' },
+      { id: 'sun', name: 'Sun Room', icon: '☀️', traffic: 'Low/Med', surface: 'Old Hardwood',
+        dos: 'UV/moisture aware: dry dust + lightly damp wood-safe mop, fragrance-free glass spray.',
+        donts: 'Avoid standing water near window sills & old wood seams.',
+        asthma: 'Wipe window tracks damp to trap outdoor pollen.' },
+      { id: 'down-bath', name: 'Downstairs Bathroom', icon: '🧼', traffic: 'High', surface: 'Linoleum',
+        dos: 'pH-neutral cleaner ONLY, lightly damp mop, dry buff.',
+        donts: 'NO ammonia, NO bleach, NO standing water/soaking (yellows & dries linoleum).',
+        asthma: 'Zero aerosol sprays; ventilate well.' },
+      { id: 'up-bath', name: 'Upstairs Bathroom', icon: '🛁', traffic: 'Medium', surface: 'Linoleum',
+        dos: 'pH-neutral cleaner ONLY, lightly damp mop, run exhaust fan after showers.',
+        donts: 'NO ammonia, NO bleach, NO standing water/soaking.',
+        asthma: 'Control humidity to prevent mold spores; clean exhaust vent monthly.' },
+      { id: 'living', name: 'Living Room', icon: '🪴', traffic: 'Medium', surface: 'Carpet',
+        dos: 'HEPA vacuuming; blot spills immediately.',
+        donts: 'No scented carpet powders or aerosol fabric sprays.',
+        asthma: 'HEPA-filtered vacuum only; damp-dust tables.' },
+      { id: 'stairs', name: 'Stairs, Landing & Hallway', icon: '🪜', traffic: 'High', surface: 'Carpet',
+        dos: 'HEPA vacuuming with crevice tool; damp-wipe handrails.',
+        donts: 'Avoid tracking outdoor pollen on shoes up carpeted stairs.',
+        asthma: 'Shoes-off drop-zone reduces upstairs carpet allergens.' },
+      { id: 'parents-bed', name: 'Parents Bedroom', icon: '🛏️', traffic: 'Medium', surface: 'Carpet',
+        dos: 'HEPA vacuuming, weekly hot-water sheet wash.',
+        donts: 'No dry feather dusters.',
+        asthma: 'Keep door closed when vacuuming hallway.' },
+      { id: '9yo-room', name: "9-Year-Old's Room", icon: '🌻', traffic: 'Medium', surface: 'Carpet',
+        dos: 'HEPA vacuuming when she is rested/out of room, hot-water allergen bedding wash, damp microfiber dusting only.',
+        donts: 'ZERO aerosols, scented plug-ins, or dry dusting.',
+        asthma: 'Asthma-safe sanctuary: keep air purifier running & wash plushies monthly.' },
+      { id: '4yo-room', name: "4-Year-Old's Room", icon: '🌸', traffic: 'Medium', surface: 'Carpet',
+        dos: 'HEPA vacuuming, toy bin rotation, damp-wipe low surfaces.',
+        donts: 'Avoid harsh chemical sprays on low toy bins.',
+        asthma: 'Clear floor daily so HEPA vacuuming is quick.' },
+      { id: 'basement', name: 'Basement', icon: '🧺', traffic: 'Low', surface: 'Utility & Storage',
+        dos: 'Sweep utility floor, keep laundry folded, check dehumidifier.',
+        donts: 'Never ignore dampness or musty odors.',
+        asthma: 'Keep humidity under 50% to prevent mold triggers.' },
+      { id: 'outside', name: 'Outside', icon: '🌳', traffic: 'Seasonal', surface: 'Porch, Patio & Yard',
+        dos: 'Porch & patio pickup, seasonal furniture & grill care.',
+        donts: 'Avoid dry dusty porch sweeping right when 9yo is outside.',
+        asthma: 'Keep entry swept so less pollen enters indoors.' }
+    ];
+
+    const SUPPLY_KITS = [
+      { id: 'kit-kitchen', title: 'Kitchen Caddy', icon: '🍳',
+        items: ['pH-neutral hardwood cleaner (dining half)', 'Gentle vinyl-safe floor spray (prep half)', 'Fragrance-free counter spray', 'Stack of damp-use microfiber cloths', 'Flat microfiber mop + 2 washable pads'] },
+      { id: 'kit-upbath', title: 'Upstairs Bathroom Caddy', icon: '🛁',
+        items: ['pH-neutral linoleum-safe cleaner (NO ammonia/bleach)', 'Fragrance-free tub & sink spray', 'Toilet brush & mild gel', 'Microfiber mirror cloth', 'Shower squeegee'] },
+      { id: 'kit-downbath', title: 'Downstairs Bath / Basement Caddy', icon: '🧺',
+        items: ['pH-neutral linoleum-safe cleaner', 'Fragrance-free multi-surface spray', 'Color-coded microfiber cloths', 'Spare HEPA vacuum bags/filters', 'Fragrance-free allergen laundry detergent'] }
+    ];
+
+    const MONTHLY_CADENCE = [
+      { week: 1, title: 'Week 1: Kitchen & Appliances', icon: '🍳', tasks: ['Steam-clean microwave & wipe interior', 'Clean dishwasher filter & run hot rinse', 'Detail stovetop & oven glass', 'Wipe range hood & sanitize trash bin'] },
+      { week: 2, title: 'Week 2: Bathrooms & Moisture Control', icon: '🛁', tasks: ['Vacuum & damp-wipe exhaust fan covers', 'Inspect grout/caulk & descale showerheads', 'Declutter under-sink cabinets', 'Wash bathmats & shower liners'] },
+      { week: 3, title: 'Week 3: Air Quality & Dust (Asthma Focus)', icon: '🌬️', tasks: ['Check/swap HVAC & air purifier filters', 'Damp-wipe ceiling fans & blinds', 'HEPA vacuum sofas & upholstered chairs', 'Damp-wipe main-level baseboards'] },
+      { week: 4, title: 'Week 4: Hidden Zones & Utility', icon: '🧺', tasks: ['Sweep basement floor & check dehumidifier', 'Clean washer drum & dryer lint duct', 'HEPA vacuum under beds & couches', 'Sanitize doorknobs, handrails & switches'] }
+    ];
+
+    const MONTHLY_FOCUS = [
+      { month: 0, name: 'January',   room: 'Kitchen' },
+      { month: 1, name: 'February',  room: 'Living Room' },
+      { month: 2, name: 'March',     room: 'Basement' },
+      { month: 3, name: 'April',     room: 'Sun Room' },
+      { month: 4, name: 'May',       room: 'Outside' },
+      { month: 5, name: 'June',      room: "9-Year-Old's Room" },
+      { month: 6, name: 'July',      room: "4-Year-Old's Room" },
+      { month: 7, name: 'August',    room: 'Stairs, Landing & Hallway' },
+      { month: 8, name: 'September', room: 'Parents Bedroom' },
+      { month: 9, name: 'October',   room: 'Upstairs Bathroom' },
+      { month: 10,name: 'November',  room: 'TV Room' },
+      { month: 11,name: 'December',  room: 'Downstairs Bathroom' }
+    ];
+
+    const QUARTERLY_RESETS = [
+      { id: 'q1', title: 'Q1: Spring Allergen Reset (March)', icon: '🌱', items: ['Clear winter coats & boots from Hallway/Landing', 'Wash Sun Room & interior windows/tracks', 'Deep HEPA carpet clean to clear winter dust', 'Test smoke & CO detectors', 'Check Basement moisture & setup dehumidifier'] },
+      { id: 'q2', title: 'Q2: Summer Outdoor & Cooling Reset (June)', icon: '☀️', items: ['Wash Outside patio/porch & outdoor toys', 'Clean grill & patio seating', 'Service A/C vents & swap filters', 'Rotate mattresses in all 3 bedrooms', 'Purge outgrown kids clothes & toys'] },
+      { id: 'q3', title: 'Q3: Fall Back-to-Routine & Heating Reset (September)', icon: '🍂', items: ['Reset school drop-zones on Landing/Hallway', 'Clean heating vents & swap furnace filter before first heat (Asthma key!)', 'Rotate seasonal wardrobes in girls’ rooms', 'Clear Outside leaves & gutters', 'Organize Basement storage bins'] },
+      { id: 'q4', title: 'Q4: Holiday Hosting & Year-End Closeout (Nov–Dec)', icon: '🕯️', items: ['Deep-clean Kitchen oven & pantry before holiday cooking', 'Refresh Downstairs Bath & TV/Living Rooms for guests', 'Pre-holiday toy donation purge with both girls', 'Pack holiday decor into labeled Basement bins', 'Restock next year’s fragrance-free & floor-safe supplies'] }
+    ];
+
+    const DEFAULT_REWARDS = [
+      { id: 'rw1', tier: 'Weekly',    cost: 'Zero-Cost',     forWho: 'Parents', title: 'Guaranteed 1-Hr Guilt-Free Solo Break on Sunday (Each Parent)', pts: 150 },
+      { id: 'rw2', tier: 'Weekly',    cost: 'Zero-Cost',     forWho: 'Kids',    title: 'Girls Pick the Weekend Board Game or Extra Bedtime Story', pts: 120 },
+      { id: 'rw3', tier: 'Weekly',    cost: 'Low ($10–$30)', forWho: 'Family',  title: 'Friday TV Room Pizza & Movie Night (Zero Kitchen Cleanup!)', pts: 200 },
+      { id: 'rw4', tier: 'Monthly',   cost: 'Low ($10–$30)', forWho: 'Family',  title: 'Weekend Bakery / Ice Cream Outing or Park Adventure', pts: 550 },
+      { id: 'rw5', tier: 'Monthly',   cost: 'Low ($10–$30)', forWho: 'Parents', title: 'Parent Date Night Swap or Guilt-Free Solo Coffee/Hobby Treat', pts: 550 },
+      { id: 'rw6', tier: 'Quarterly', cost: 'Splurge ($50+)',forWho: 'Family',  title: 'Guilt-Free Zero-Chore Weekend (or Outsource 1 Hated Job)', pts: 1600 },
+      { id: 'rw7', tier: 'Annual',    cost: 'Splurge ($50+)',forWho: 'Family',  title: 'Annual Grand Prize: Family Day Trip Adventure!', pts: 5000 }
+    ];
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /*************************************************************************
+     * 2. DYNAMIC REAL-WORLD CALENDAR & LEAP-YEAR ENGINE (LOCAL TIME SAFE)
+     *************************************************************************/
+    function formatISO(dt) {
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+    function getTodayISO() {
+      return formatISO(new Date()); // Always uses device's current local date
+    }
+    function isValidISO(iso) {
+      if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      return dt.getFullYear() === y && dt.getMonth() === (m - 1) && dt.getDate() === d;
+    }
+    function parseISO(iso) {
+      const safeIso = isValidISO(iso) ? iso : getTodayISO();
+      const [y, m, d] = safeIso.split('-').map(Number);
+      // Local noon prevents any DST spring-forward/fall-back off-by-one date shifts
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+    function getDow(dt) { return (dt.getDay() + 6) % 7; } // Mon=0..Sun=6
+    function addDays(iso, delta) {
+      const dt = parseISO(iso);
+      dt.setDate(dt.getDate() + delta);
+      return formatISO(dt);
+    }
+    function getWeekMonday(iso) {
+      const dt = parseISO(iso);
+      const dow = getDow(dt);
+      dt.setDate(dt.getDate() - dow);
+      return formatISO(dt);
+    }
+    function getWeekDates(iso) {
+      const mon = getWeekMonday(iso);
+      return Array.from({ length: 7 }, (_, i) => {
+        const dIso = addDays(mon, i);
+        const dt = parseISO(dIso);
+        return { iso: dIso, dt, dow: i };
+      });
+    }
+    function formatNiceDate(iso) {
+      const dt = parseISO(iso);
+      return dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+    function formatShortDate(iso) {
+      const dt = parseISO(iso);
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+    function formatWeekRange(weekDays) {
+      const first = weekDays[0].dt;
+      const last = weekDays[6].dt;
+      if (first.getFullYear() !== last.getFullYear()) {
+        return `${formatShortDate(weekDays[0].iso)}, ${first.getFullYear()} – ${formatShortDate(weekDays[6].iso)}, ${last.getFullYear()}`;
+      }
+      return `${formatShortDate(weekDays[0].iso)} – ${formatShortDate(weekDays[6].iso)}, ${last.getFullYear()}`;
+    }
+
+    // Multi-year storage keys that stay 100% backward-compatible with any saved 2027 checkboxes
+    function deepTaskKey(year, monthIdx, weekNum, idx) {
+      return year === 2027 ? `m${monthIdx}-w${weekNum}-${idx}` : `${year}-m${monthIdx}-w${weekNum}-${idx}`;
+    }
+    function focusRoomKey(year, monthIdx) {
+      return year === 2027 ? `focus-${monthIdx}` : `${year}-focus-${monthIdx}`;
+    }
+    function quarterlyTaskKey(year, qId, idx) {
+      return year === 2027 ? `${qId}-${idx}` : `${year}-${qId}-${idx}`;
+    }
+
+    // Tracks the real-world local date for live midnight rollover detection
+    let liveTodayISO = getTodayISO();
+    let midnightTimer = null;
+
+    /*************************************************************************
+     * 3. STATE MANAGEMENT & LOCALSTORAGE (AUTO-SYNC TO TODAY ON OPEN/REFRESH)
+     *************************************************************************/
+    function createDefaultState() {
+      const todayIso = getTodayISO();
+      const now = parseISO(todayIso);
+      return {
+        activeTab: 'daily',
+        selectedDate: todayIso,
+        memberFilter: 'all',
+        scheduleMemberTab: 'overview',
+        heatmapMember: 'all',
+        heatmapYear: now.getFullYear(),
+        deepCleanMonth: now.getMonth(),
+        deepCleanYear: now.getFullYear(),
+        asthmaMode: false,
+        kidMode: false,
+        customDayModes: [
+          { id: 'custom-exam', name: 'Exam / Study Day', emoji: '📚', color: '#C46B48', soft: '#F7E8E1', workload: 'p1', protectsStreak: true, summary: 'Core P1 only', desc: 'Protects study time; P1 essentials only & shifts P2/P3.' }
+        ],
+        // Family-wide Day Mode overrides by date: { [iso]: modeId }
+        familyDateModes: {},
+        // Independent per-member Mon-Sun default day modes (0=Mon..6=Sun)
+        memberWeekdayDefaults: {
+          mom: ['standard','standard','standard','standard','standard','standard','rest'],
+          dad: ['standard','standard','standard','standard','standard','standard','rest'],
+          '9yo': ['standard','standard','standard','standard','standard','standard','rest'],
+          '4yo': ['standard','standard','standard','standard','standard','standard','rest']
+        },
+        // Per-member specific date overrides: { [memberId]: { [iso]: modeId } }
+        memberDateModes: { mom: {}, dad: {}, '9yo': {}, '4yo': {} },
+        // Per-member personal events: { [memberId]: { [iso]: [ { id, title, icon, workloadEffect } ] } }
+        memberEvents: { mom: {}, dad: {}, '9yo': {}, '4yo': {} },
+        // Per-member custom one-off tasks: { [memberId]: { [iso]: [ Task ] } }
+        memberCustomTasks: { mom: {}, dad: {}, '9yo': {}, '4yo': {} },
+        // Hidden base task IDs: { [taskId]: true }
+        hiddenTasks: {},
+        // Completed tasks: { [taskId]: { done: true, pts, memberId, date } }
+        completed: {},
+        // Deep cleans, focus rooms, quarterly, supply kits
+        deepDone: {},
+        focusDone: {},
+        quarterlyDone: {},
+        kitDone: {},
+        // Rewards
+        rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
+        redeemed: [],
+        spentPoints: 0
+      };
+    }
+
+    let state = loadState();
+    function loadState() {
+      const todayIso = getTodayISO();
+      const todayDt = parseISO(todayIso);
+      const def = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        return {
+          ...def,
+          ...parsed,
+          // Always synchronize active calendar view to the real-world local date on open/refresh
+          // without erasing or altering any saved history, tasks, schedules, or rewards
+          selectedDate: todayIso,
+          deepCleanMonth: todayDt.getMonth(),
+          deepCleanYear: todayDt.getFullYear(),
+          heatmapYear: todayDt.getFullYear(),
+          familyDateModes: { ...(parsed.familyDateModes || {}) },
+          memberWeekdayDefaults: { ...def.memberWeekdayDefaults, ...(parsed.memberWeekdayDefaults || {}) },
+          memberDateModes: { ...def.memberDateModes, ...(parsed.memberDateModes || {}) },
+          memberEvents: { ...def.memberEvents, ...(parsed.memberEvents || {}) },
+          memberCustomTasks: { ...def.memberCustomTasks, ...(parsed.memberCustomTasks || {}) }
+        };
+      } catch (e) {
+        return def;
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // Live Midnight Rollover & Tab-Wake Synchronization
+    function syncRealWorldDate(silent = false) {
+      const currentToday = getTodayISO();
+      if (currentToday === liveTodayISO) return;
+
+      const wasOnPreviousToday = state.selectedDate === liveTodayISO;
+      const oldYear = parseISO(liveTodayISO).getFullYear();
+      const newDt = parseISO(currentToday);
+      liveTodayISO = currentToday;
+
+      if (wasOnPreviousToday) {
+        state.selectedDate = currentToday;
+        state.deepCleanMonth = newDt.getMonth();
+        state.deepCleanYear = newDt.getFullYear();
+        if (state.heatmapYear === oldYear) state.heatmapYear = newDt.getFullYear();
+        saveState();
+        renderAll();
+        if (!silent) {
+          showToast(`🌅 New day detected! Synced to ${formatNiceDate(currentToday)}.`, 'sage');
+        }
+      } else {
+        // User is manually viewing another date; refresh UI so Today badges/buttons point to the new day
+        renderAll();
+      }
+    }
+
+    function scheduleMidnightRollover() {
+      if (midnightTimer) clearTimeout(midnightTimer);
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
+      const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+      midnightTimer = setTimeout(() => {
+        syncRealWorldDate(false);
+        scheduleMidnightRollover();
+      }, msUntilMidnight);
+    }
+
+    function startLiveDateWatchers() {
+      scheduleMidnightRollover();
+      // Fallback check every 30s handles device sleep/wake or throttled browser tabs
+      setInterval(() => syncRealWorldDate(false), 30000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncRealWorldDate(false);
+          scheduleMidnightRollover();
+        }
+      });
+      window.addEventListener('focus', () => syncRealWorldDate(false));
+    }
+
+    function getAllDayModes() {
+      return [...PRESET_DAY_MODES, ...(state.customDayModes || [])];
+    }
+    function getDayModeById(id) {
+      return getAllDayModes().find(m => m.id === id) || PRESET_DAY_MODES.find(m => m.id === 'standard');
+    }
+
+    /*************************************************************************
+     * 4. INTELLIGENT TIERED TASK LIBRARY (RANKED BY PRIORITY & ESSENTIALITY)
+     *************************************************************************/
+    function getBaseTasksForMemberDate(memberId, iso, dow) {
+      const pfx = `${iso}-${memberId}`;
+
+      if (memberId === 'mom') {
+        const p1CoreByDow = [
+          { title: 'Sort mail, school papers & clear old hardwood dining table', room: 'Kitchen', surface: 'Old Hardwood (dry/damp microfiber)', mins: 6, icon: '📬' },
+          { title: 'Quick wipe Upstairs Bath sink/faucet & hang damp towels', room: 'Upstairs Bathroom', surface: 'Fragrance-free spray', mins: 6, icon: '🚰' },
+          { title: 'Start 1 allergen-safe laundry load & check girls’ hampers', room: 'Basement', surface: 'Fragrance-free detergent', mins: 6, icon: '🧺' },
+          { title: '5-min Living Room clutter sweep & fold throw blankets', room: 'Living Room', surface: 'Carpet', mins: 6, icon: '🛋️' },
+          { title: 'Quick grocery/pantry check & wipe dining table spot messes', room: 'Kitchen', surface: 'Old Hardwood (wood-safe cloth)', mins: 6, icon: '📝' },
+          { title: 'Fold & put away 1 basket of clean family laundry', room: 'Parents Bedroom', surface: 'Carpet', mins: 7, icon: '👕' },
+          { title: 'Reset coffee zone & prep Monday school/lunch counter', room: 'Kitchen', surface: 'Fragrance-free spray', mins: 6, icon: '☕' }
+        ];
+        const p2ThemeByDow = [
+          { title: 'Damp-clean Kitchen split floors (wood-safe dining + vinyl prep)', room: 'Kitchen', surface: 'Old Hardwood (damp pH-neutral only) + Vinyl (no steam)', mins: 13, icon: '🧹' },
+          { title: 'Upstairs Bath: toilet, tub rinse & linoleum-safe damp mop', room: 'Upstairs Bathroom', surface: 'Linoleum (pH-neutral ONLY, NO bleach/ammonia)', mins: 14, icon: '🛁' },
+          { title: 'Hot-water allergen wash & fresh sheets for Parents + girls’ beds', room: 'Parents Bedroom', surface: 'Hot-water allergen cycle', mins: 13, icon: '🛏️' },
+          { title: 'Sun Room: gentle dust-mop old hardwood & spot-clean glass', room: 'Sun Room', surface: 'Old Hardwood (lightly damp wood-safe only)', mins: 12, icon: '☀️' },
+          { title: 'Fridge purge, wipe shelves & quick pantry shelf reset', room: 'Kitchen', surface: 'Fragrance-free spray', mins: 13, icon: '🥗' },
+          { title: 'Main-level clutter reset & damp-dust Living Room surfaces', room: 'Living Room', surface: 'Carpet + damp microfiber', mins: 14, icon: '🪴' },
+          { title: 'Weekly meal-prep counter sanitize & 10-min schedule sync', room: 'Kitchen', surface: 'Fragrance-free spray', mins: 11, icon: '📅' }
+        ];
+        const p3PolishByDow = [
+          { title: 'Wipe kitchen cabinet pulls, stove knobs & appliance fronts', room: 'Kitchen', surface: 'Fragrance-free spray', mins: 8, icon: '✨' },
+          { title: 'Polish Upstairs Bath mirror & tidy vanity drawers', room: 'Upstairs Bathroom', surface: 'Fragrance-free glass spray', mins: 8, icon: '🪞' },
+          { title: 'Damp-wipe Parents Bedroom nightstands & dresser tops', room: 'Parents Bedroom', surface: 'Damp microfiber cloth', mins: 8, icon: '💧' },
+          { title: 'Wipe Sun Room window sills & tend indoor plants', room: 'Sun Room', surface: 'Old Hardwood (no standing water)', mins: 8, icon: '🌿' },
+          { title: 'Steam-wipe microwave interior & sanitize dish brushes', room: 'Kitchen', surface: 'Fragrance-free', mins: 8, icon: '🫧' },
+          { title: 'Quick closet floor check & pull 2 outgrown items to donate', room: 'Parents Bedroom', surface: 'Carpet', mins: 9, icon: '🛍️' },
+          { title: 'Refill hand soaps, dish soap & swap fresh kitchen towels', room: 'Kitchen', surface: 'Fragrance-free', mins: 7, icon: '🧴' }
+        ];
+
+        return [
+          { id: `${pfx}-p1`,  essentialRank: 1, title: 'Clear kitchen sink, wipe counters & reset breakfast zone', gentleTitle: 'Gentle Reset: Rinse kitchen sink & quick wipe counters only', room: 'Kitchen', surface: 'Fragrance-free spray; vinyl prep + old hardwood dining', priority: 'P1', mins: 7, pts: 5, mvc: true, icon: '🍽️' },
+          { id: `${pfx}-p1b`, essentialRank: 2, ...p1CoreByDow[dow], priority: 'P1', pts: 5, mvc: false },
+          { id: `${pfx}-p2`,  essentialRank: 3, ...p2ThemeByDow[dow], priority: 'P2', pts: 10, mvc: false },
+          { id: `${pfx}-p3`,  essentialRank: 4, ...p3PolishByDow[dow], priority: 'P3', pts: 15, mvc: false }
+        ];
+      }
+
+      if (memberId === 'dad') {
+        const p1CoreByDow = [
+          { title: 'Clear entryway drop-zone & straighten coats/shoes', room: 'Stairs, Landing & Hallway', surface: 'Carpet (shoes-off allergen zone)', mins: 6, icon: '🧥' },
+          { title: 'Quick wipe Downstairs Bath sink, counter & swap hand towel', room: 'Downstairs Bathroom', surface: 'Fragrance-free spray', mins: 6, icon: '🧼' },
+          { title: 'Check 9yo’s air purifier & empty bedroom trash bins', room: "9-Year-Old's Room", surface: 'Asthma-safe check', mins: 6, icon: '🌬️' },
+          { title: 'Damp-wipe stair handrails & hallway light switches', room: 'Stairs, Landing & Hallway', surface: 'Damp microfiber cloth', mins: 6, icon: '🪜' },
+          { title: 'Take out recycling & clear TV Room tabletops', room: 'TV Room', surface: 'Old Hardwood', mins: 6, icon: '♻️' },
+          { title: 'Check Basement dehumidifier (<50% humidity) & dryer lint trap', room: 'Basement', surface: 'Utility / Moisture control', mins: 7, icon: '💧' },
+          { title: 'Empty all house wastebaskets & stage bins for pickup', room: 'Outside', surface: 'Porch / Utility', mins: 6, icon: '🗑️' }
+        ];
+        const p2ThemeByDow = [
+          { title: 'Dry microfiber dust-mop TV Room hardwood & HEPA vac Living Room', room: 'TV Room', surface: 'Old Hardwood (no beater bar) + Carpet (HEPA)', mins: 13, icon: '🛋️' },
+          { title: 'Downstairs Bath: toilet, mirror & linoleum-safe damp mop', room: 'Downstairs Bathroom', surface: 'Linoleum (pH-neutral ONLY, no soaking)', mins: 13, icon: '🧼' },
+          { title: 'HEPA vacuum all 3 bedrooms (while 9yo is rested/out)', room: "9-Year-Old's Room", surface: 'Carpet (HEPA only)', mins: 14, icon: '🌬️' },
+          { title: 'HEPA vacuum carpeted stairs, landing & upstairs hallway', room: 'Stairs, Landing & Hallway', surface: 'Carpet (crevice tool)', mins: 12, icon: '🪜' },
+          { title: 'TV Room & entry Friday reset + dry dust-mop high-traffic wood', room: 'TV Room', surface: 'Old Hardwood', mins: 12, icon: '✨' },
+          { title: 'Basement utility sweep & weekend laundry catch-up cycle', room: 'Basement', surface: 'Utility (keep humidity <50%)', mins: 15, icon: '🧺' },
+          { title: 'Quick Outside porch/entry sweep & tidy patio gear', room: 'Outside', surface: 'Porch / Patio (keeps pollen outside)', mins: 11, icon: '🌳' }
+        ];
+        const p3PolishByDow = [
+          { title: 'Damp-wipe TV console, media shelves & remotes', room: 'TV Room', surface: 'Old Hardwood / Damp microfiber', mins: 8, icon: '📺' },
+          { title: 'Wipe Downstairs Bath baseboards & restock paper supplies', room: 'Downstairs Bathroom', surface: 'Linoleum-safe damp cloth', mins: 8, icon: '🧻' },
+          { title: 'HEPA vacuum Parents Bedroom edges & under bed perimeter', room: 'Parents Bedroom', surface: 'Carpet (HEPA only)', mins: 9, icon: '🛏️' },
+          { title: 'Spot-wipe hallway scuffs, doorknobs & landing trim', room: 'Stairs, Landing & Hallway', surface: 'Damp microfiber cloth', mins: 8, icon: '🚪' },
+          { title: 'Sanitize kitchen trash can lid & wipe pantry door', room: 'Kitchen', surface: 'Fragrance-free spray', mins: 8, icon: '🧽' },
+          { title: 'Shake/vacuum entry mats & sweep front steps', room: 'Outside', surface: 'Porch / Entry', mins: 9, icon: '🏡' },
+          { title: 'Empty HEPA vacuum bin & check 3 zone supply caddies', room: 'Basement', surface: 'HEPA maintenance', mins: 8, icon: '🔧' }
+        ];
+
+        return [
+          { id: `${pfx}-p1`,  essentialRank: 1, title: 'Run/unload dishwasher & take out full kitchen/bath trash', gentleTitle: 'Gentle Reset: Start dishwasher & tie up full kitchen trash only', room: 'Kitchen', surface: 'Fragrance-free', priority: 'P1', mins: 7, pts: 5, mvc: true, icon: '🗑️' },
+          { id: `${pfx}-p1b`, essentialRank: 2, ...p1CoreByDow[dow], priority: 'P1', pts: 5, mvc: false },
+          { id: `${pfx}-p2`,  essentialRank: 3, ...p2ThemeByDow[dow], priority: 'P2', pts: 10, mvc: false },
+          { id: `${pfx}-p3`,  essentialRank: 4, ...p3PolishByDow[dow], priority: 'P3', pts: 15, mvc: false }
+        ];
+      }
+
+      if (memberId === '9yo') {
+        const p1CoreByDow = [
+          { title: 'Bring down dirty clothes & stray cups from bedroom', room: "9-Year-Old's Room", surface: 'Carpet', mins: 4, icon: '🥤' },
+          { title: 'Put away clean folded clothes into dresser drawers', room: "9-Year-Old's Room", surface: 'Asthma-safe tidy', mins: 5, icon: '👕' },
+          { title: 'Straighten pillows, blanket & cozy reading corner', room: "9-Year-Old's Room", surface: 'Carpet', mins: 4, icon: '📖' },
+          { title: 'Clear homework desk & neatly stack school folders', room: "9-Year-Old's Room", surface: 'Damp-wipe friendly', mins: 5, icon: '✏️' },
+          { title: 'Clear own dishes & damp-wipe dining placemats', room: 'Kitchen', surface: 'Old Hardwood dining area', mins: 4, icon: '🍽️' },
+          { title: 'Tidy bookshelf & craft bin in own room', room: "9-Year-Old's Room", surface: 'Asthma-safe tidy', mins: 5, icon: '🎨' },
+          { title: 'Pick Monday school outfit & pack backpack for the week', room: "9-Year-Old's Room", surface: 'Carpet', mins: 5, icon: '🎒' }
+        ];
+        const p2ThemeByDow = [
+          { title: 'Damp microfiber wipe on TV Room low shelves & remotes', room: 'TV Room', surface: 'Old Hardwood / Damp microfiber (no dry dust)', mins: 8, icon: '💧' },
+          { title: 'Swap Upstairs Bath hand towels & tidy sink counter', room: 'Upstairs Bathroom', surface: 'Fragrance-free only', mins: 7, icon: '🧺' },
+          { title: 'Strip own bedsheets & damp-wipe nightstand (no dry dusting)', room: "9-Year-Old's Room", surface: 'Damp microfiber cloth only', mins: 8, asthmaFlag: true, asthmaSwap: 'Lightly straighten pillows & place hamper in hall (gentle asthma swap)', icon: '🛏️' },
+          { title: 'Sort laundry hamper & wipe hallway switch plates damp', room: 'Stairs, Landing & Hallway', surface: 'Damp microfiber', mins: 7, icon: '👕' },
+          { title: 'Help clear & damp-wipe old hardwood dining table', room: 'Kitchen', surface: 'Old Hardwood dining area', mins: 7, icon: '✨' },
+          { title: 'Tidy craft desk & gather plushies for monthly allergen wash', room: "9-Year-Old's Room", surface: 'Asthma-safe tidy', mins: 9, asthmaFlag: true, asthmaSwap: 'Quick 5-min desk tidy while resting (skip heavy sorting)', icon: '📚' },
+          { title: 'Tidy Living Room board games, books & throw blankets', room: 'Living Room', surface: 'Carpet', mins: 7, icon: '🎲' }
+        ];
+
+        return [
+          { id: `${pfx}-p1`,  essentialRank: 1, title: 'Tidy school backpack, shoes & 5-min bedroom floor clear', gentleTitle: 'Gentle Asthma-Safe Tidy: Park backpack & straighten pillows only', room: "9-Year-Old's Room", surface: 'Carpet (keeps HEPA vac easy)', priority: 'P1', mins: 5, pts: 5, mvc: true, icon: '🎒' },
+          { id: `${pfx}-p1b`, essentialRank: 2, ...p1CoreByDow[dow], priority: 'P1', pts: 5, mvc: false },
+          { id: `${pfx}-p2`,  essentialRank: 3, ...p2ThemeByDow[dow], priority: 'P2', pts: 10, mvc: false }
+        ];
+      }
+
+      if (memberId === '4yo') {
+        const p1CoreByDow = [
+          { title: 'Park own shoes neatly on the entryway mat', room: 'Stairs, Landing & Hallway', surface: 'Carpet', mins: 3, icon: '👟' },
+          { title: 'Toss dirty pajamas into the laundry hamper', room: "4-Year-Old's Room", surface: 'Carpet', mins: 3, icon: '🧺' },
+          { title: 'Tuck favorite stuffed animals onto bed', room: "4-Year-Old's Room", surface: 'Carpet', mins: 4, icon: '🐻' },
+          { title: 'Line up picture books on the low shelf', room: "4-Year-Old's Room", surface: 'Carpet', mins: 4, icon: '📚' },
+          { title: 'Carry plastic cups & napkins to the kitchen counter', room: 'Kitchen', surface: 'Vinyl prep area', mins: 3, icon: '🥤' },
+          { title: 'Gather stray toys from the hallway into the toy basket', room: 'Stairs, Landing & Hallway', surface: 'Carpet', mins: 4, icon: '🧺' },
+          { title: 'Pick out cozy clothes & shoes for tomorrow', room: "4-Year-Old's Room", surface: 'Carpet', mins: 4, icon: '👕' }
+        ];
+        const p2ThemeByDow = [
+          { title: 'Pair up family shoes neatly by the hallway', room: 'Stairs, Landing & Hallway', surface: 'Carpet', mins: 5, icon: '👟' },
+          { title: 'Wipe low bathroom vanity doors with a water-damp cloth', room: 'Downstairs Bathroom', surface: 'Water-damp microfiber cloth', mins: 5, icon: '🫧' },
+          { title: 'Put stuffed animals & bedtime books away in own room', room: "4-Year-Old's Room", surface: 'Carpet', mins: 5, icon: '🐻' },
+          { title: 'Match clean socks & sort laundry colors with a parent', room: 'Basement', surface: 'Laundry basket fun', mins: 6, icon: '🧦' },
+          { title: 'Wipe dining chair seats with a damp cloth', room: 'Kitchen', surface: 'Damp cloth only', mins: 5, icon: '🪑' },
+          { title: 'Gather outdoor toys into the porch bin', room: 'Outside', surface: 'Porch / Patio', mins: 5, icon: '🪣' },
+          { title: 'Fluff TV Room pillows & fold cozy blankets', room: 'TV Room', surface: 'Old Hardwood', mins: 5, icon: '🛋️' }
+        ];
+
+        return [
+          { id: `${pfx}-p1`,  essentialRank: 1, title: '5-min Toy Bin Rescue in TV Room & Living Room', gentleTitle: 'Gentle Helper: Put 5 big toys into the TV Room bin', room: 'TV Room', surface: 'Old Hardwood / Carpet', priority: 'P1', mins: 4, pts: 5, mvc: true, icon: '🧸' },
+          { id: `${pfx}-p1b`, essentialRank: 2, ...p1CoreByDow[dow], priority: 'P1', pts: 5, mvc: false },
+          { id: `${pfx}-p2`,  essentialRank: 3, ...p2ThemeByDow[dow], priority: 'P2', pts: 10, mvc: false }
+        ];
+      }
+
+      return [];
+    }
+
+    function getHostTasksForMemberDate(memberId, iso) {
+      const pfx = `${iso}-${memberId}-host`;
+      if (memberId === 'mom') {
+        return [
+          { id: `${pfx}-1`, essentialRank: 3, title: 'Host Prep: Clear & polish Kitchen dining table + serving counter', room: 'Kitchen', surface: 'Old Hardwood + Vinyl (fragrance-free)', priority: 'P2', mins: 10, pts: 10, mvc: false, isHost: true, icon: '🏡' },
+          { id: `${pfx}-2`, essentialRank: 4, title: 'Host Prep: Quick Living Room tidy, fluff cushions & entryway refresh', room: 'Living Room', surface: 'Carpet + damp microfiber', priority: 'P2', mins: 8, pts: 10, mvc: false, isHost: true, icon: '🪴' }
+        ];
+      }
+      if (memberId === 'dad') {
+        return [
+          { id: `${pfx}-1`, essentialRank: 3, title: 'Host Prep: Downstairs Bath mirror, sink, toilet & fresh guest towel', room: 'Downstairs Bathroom', surface: 'Linoleum-safe pH-neutral only', priority: 'P2', mins: 9, pts: 10, mvc: false, isHost: true, icon: '🧼' },
+          { id: `${pfx}-2`, essentialRank: 4, title: 'Host Prep: Dry dust-mop TV Room old hardwood & clear entry mats', room: 'TV Room', surface: 'Old Hardwood (no beater bar)', priority: 'P2', mins: 8, pts: 10, mvc: false, isHost: true, icon: '🛋️' }
+        ];
+      }
+      if (memberId === '9yo') {
+        return [
+          { id: `${pfx}-1`, essentialRank: 3, title: 'Host Prep: Straighten TV & Living Room pillows, throws & remotes', room: 'TV Room', surface: 'Old Hardwood', priority: 'P2', mins: 6, pts: 10, mvc: false, isHost: true, icon: '🛋️' }
+        ];
+      }
+      if (memberId === '4yo') {
+        return [
+          { id: `${pfx}-1`, essentialRank: 3, title: 'Host Prep: Park entryway shoes neatly & clear Living Room floor', room: 'Living Room', surface: 'Carpet', priority: 'P2', mins: 5, pts: 10, mvc: false, isHost: true, icon: '🧸' }
+        ];
+      }
+      return [];
+    }
+
+    function getPowerBonusTasksForMemberDate(memberId, iso, dow) {
+      const dt = parseISO(iso);
+      const focus = MONTHLY_FOCUS[dt.getMonth()];
+      const weekOfMonth = Math.min(4, Math.ceil(dt.getDate() / 7));
+      const cadence = MONTHLY_CADENCE[weekOfMonth - 1];
+      const pfx = `${iso}-${memberId}-pwr`;
+
+      if (memberId === 'mom') {
+        const cadenceTask = weekOfMonth === 1
+          ? 'Power Deep Clean: Detail stovetop, oven glass & wipe range hood'
+          : weekOfMonth === 2
+            ? 'Power Deep Clean: Wash bathmats/shower liners & tidy under-sink caddy'
+            : weekOfMonth === 3
+              ? 'Power Air-Quality Clean: Damp-wipe blinds & ceiling fan blades (Asthma focus)'
+              : 'Power Utility Clean: Run washer drum clean & sanitize main doorknobs';
+        return [
+          { id: `${pfx}-1`, essentialRank: 5, title: `Power Focus (${focus.name}): 15-min declutter & detail reset in ${focus.room}`, room: focus.room, surface: 'Room-matched surface-safe care', priority: 'P3', mins: 14, pts: 15, mvc: false, isPower: true, icon: '⚡' },
+          { id: `${pfx}-2`, essentialRank: 5, title: cadenceTask, room: weekOfMonth === 2 ? 'Upstairs Bathroom' : 'Kitchen', surface: 'Fragrance-free & floor-safe', priority: 'P3', mins: 12, pts: 15, mvc: false, isPower: true, icon: cadence.icon },
+          { id: `${pfx}-3`, essentialRank: 5, title: 'Power Catch-Up: Damp-wipe main-level baseboards & cabinet fronts', room: 'Kitchen', surface: 'Damp microfiber cloth only', priority: 'P3', mins: 11, pts: 15, mvc: false, isPower: true, icon: '✨' }
+        ];
+      }
+
+      if (memberId === 'dad') {
+        const cadenceTask = weekOfMonth === 1
+          ? 'Power Deep Clean: Clean dishwasher filter & scrub kitchen trash bin'
+          : weekOfMonth === 2
+            ? 'Power Deep Clean: Vacuum bathroom exhaust fan covers & check caulk'
+            : weekOfMonth === 3
+              ? 'Power Air-Quality Clean: Check HVAC/purifier filters & HEPA vac sofas'
+              : 'Power Utility Clean: HEPA vacuum under beds/couches & clean dryer duct';
+        return [
+          { id: `${pfx}-1`, essentialRank: 5, title: `Power Focus (${focus.name}): Deep floor/HEPA detail pass in ${focus.room}`, room: focus.room, surface: 'HEPA / Surface-matched care', priority: 'P3', mins: 14, pts: 15, mvc: false, isPower: true, icon: '⚡' },
+          { id: `${pfx}-2`, essentialRank: 5, title: cadenceTask, room: weekOfMonth === 4 ? 'Basement' : 'Living Room', surface: 'HEPA & Asthma-safe', priority: 'P3', mins: 13, pts: 15, mvc: false, isPower: true, icon: cadence.icon },
+          { id: `${pfx}-3`, essentialRank: 5, title: 'Power Catch-Up: Detail entry/porch & reorganize 1 Basement storage shelf', room: 'Basement', surface: 'Utility / Porch', priority: 'P3', mins: 12, pts: 15, mvc: false, isPower: true, icon: '🧺' }
+        ];
+      }
+
+      if (memberId === '9yo') {
+        return [
+          { id: `${pfx}-1`, essentialRank: 5, title: `Power Helper (${focus.name}): Damp-wipe low surfaces & tidy ${focus.room}`, room: focus.room, surface: 'Damp microfiber only (no dry dust)', priority: 'P3', mins: 8, pts: 10, mvc: false, isPower: true, asthmaFlag: true, asthmaSwap: `Power Helper (Gentle): Organize books/items in ${focus.room} (no dusting)`, icon: '⚡' },
+          { id: `${pfx}-2`, essentialRank: 5, title: 'Power Bonus: Help fold & restock clean bathroom hand towels', room: 'Upstairs Bathroom', surface: 'Fragrance-free laundry', priority: 'P3', mins: 7, pts: 10, mvc: false, isPower: true, icon: '🧺' },
+          { id: `${pfx}-3`, essentialRank: 5, title: 'Power Bonus: Organize bedroom closet floor & wipe chair backs damp', room: "9-Year-Old's Room", surface: 'Damp microfiber cloth', priority: 'P3', mins: 7, pts: 10, mvc: false, isPower: true, icon: '✨' }
+        ];
+      }
+
+      if (memberId === '4yo') {
+        return [
+          { id: `${pfx}-1`, essentialRank: 5, title: 'Power Helper: Sort toy bins & pick 1 toy set to rotate', room: "4-Year-Old's Room", surface: 'Carpet', priority: 'P3', mins: 6, pts: 10, mvc: false, isPower: true, icon: '⚡' },
+          { id: `${pfx}-2`, essentialRank: 5, title: 'Power Helper: Wipe low kitchen cabinet fronts with a water-damp cloth', room: 'Kitchen', surface: 'Water-damp cloth only', priority: 'P3', mins: 5, pts: 10, mvc: false, isPower: true, icon: '🫧' }
+        ];
+      }
+
+      return [];
+    }
+
+    /*************************************************************************
+     * 5. DYNAMIC FAMILY WORKLOAD & INDEPENDENT PER-MEMBER SCHEDULE ENGINE
+     *************************************************************************/
+    function getEffectiveModeForMemberDate(memberId, iso, dow) {
+      const overrideId = state.memberDateModes[memberId]?.[iso];
+      if (overrideId) return getDayModeById(overrideId);
+      const familyId = state.familyDateModes?.[iso];
+      if (familyId) return getDayModeById(familyId);
+      const defId = state.memberWeekdayDefaults[memberId]?.[dow] || 'standard';
+      return getDayModeById(defId);
+    }
+
+    function getFamilyDateModeSummary(iso) {
+      const dow = getDow(parseISO(iso));
+      const modes = MEMBERS.map(m => getEffectiveModeForMemberDate(m.id, iso, dow));
+      const firstId = modes[0].id;
+      const allSame = modes.every(md => md.id === firstId);
+      return {
+        allSame,
+        activeMode: allSame ? modes[0] : null,
+        modesByMember: Object.fromEntries(MEMBERS.map((m, i) => [m.id, modes[i]]))
+      };
+    }
+
+    function computeMemberWeekSchedule(memberId, anyDateInWeek) {
+      const weekDays = getWeekDates(anyDateInWeek);
+      const dayPlans = {};
+      const log = [];
+
+      weekDays.forEach(d => {
+        const mode = getEffectiveModeForMemberDate(memberId, d.iso, d.dow);
+        const events = state.memberEvents[memberId]?.[d.iso] || [];
+        const customTasks = (state.memberCustomTasks[memberId]?.[d.iso] || []).map(ct => ({ ...ct, isCustom: true }));
+        const baseTasks = getBaseTasksForMemberDate(memberId, d.iso, d.dow).filter(t => !state.hiddenTasks[t.id]);
+
+        let workload = mode.workload;
+        if (events.some(e => e.workloadEffect === 'free')) workload = 'free';
+        else if (events.some(e => e.workloadEffect === 'recovery') && workload !== 'free') workload = 'recovery';
+        else if (events.some(e => e.workloadEffect === 'mvc') && !['free','recovery'].includes(workload)) workload = 'mvc';
+        else if (events.some(e => e.workloadEffect === 'p1') && ['full','p1p2','power'].includes(workload)) workload = 'p1';
+
+        dayPlans[d.iso] = {
+          iso: d.iso,
+          dow: d.dow,
+          mode,
+          workload,
+          events,
+          baseTasks,
+          customTasks,
+          tasks: [],
+          shiftedIn: [],
+          excusedCount: 0
+        };
+      });
+
+      function findMemberTargetDay(excludeIso) {
+        let bestIso = null;
+        let bestScore = -999;
+        weekDays.forEach(d => {
+          if (d.iso === excludeIso) return;
+          const p = dayPlans[d.iso];
+          if (!['power', 'full'].includes(p.workload)) return;
+          if (p.shiftedIn.length >= 2) return;
+          const capacityBonus = p.workload === 'power' ? 35 : 10;
+          const score = capacityBonus - (p.shiftedIn.length * 15);
+          if (score > bestScore) {
+            bestScore = score;
+            bestIso = d.iso;
+          }
+        });
+        return bestIso;
+      }
+
+      weekDays.forEach(d => {
+        const p = dayPlans[d.iso];
+        const w = p.workload;
+        const dayLabel = `${DAY_NAMES[d.dow]} (${formatShortDate(d.iso)})`;
+        const sortedBase = [...p.baseTasks].sort((a, b) => (a.essentialRank || 3) - (b.essentialRank || 3));
+
+        if (w === 'free') {
+          p.excusedCount = sortedBase.length + p.customTasks.length;
+          p.tasks = [];
+          log.push(`${dayLabel} (${p.mode.emoji} ${p.mode.name}): all ${p.excusedCount} chores excused & streak protected.`);
+          return;
+        }
+
+        if (w === 'recovery') {
+          const kept = [];
+          sortedBase.forEach(t => {
+            if (t.essentialRank === 1) {
+              kept.push({ ...t, title: t.gentleTitle || t.asthmaSwap || t.title, mins: Math.max(3, t.mins - 2), recoveryGentle: true });
+            } else if (t.essentialRank === 3) {
+              const targetIso = findMemberTargetDay(d.iso);
+              if (targetIso) {
+                dayPlans[targetIso].shiftedIn.push({ ...t, movedFrom: DAY_NAMES[d.dow] });
+                log.push(`${dayLabel} (${p.mode.name}): shifted "${t.title.slice(0,28)}…" → ${DAY_NAMES[dayPlans[targetIso].dow]}.`);
+              } else {
+                p.excusedCount++;
+              }
+            } else {
+              p.excusedCount++;
+            }
+          });
+          p.tasks = [...kept, ...p.customTasks];
+          return;
+        }
+
+        if (w === 'mvc') {
+          const kept = [];
+          sortedBase.forEach(t => {
+            if (t.essentialRank === 1) {
+              kept.push(t);
+            } else if (t.essentialRank === 3) {
+              const targetIso = findMemberTargetDay(d.iso);
+              if (targetIso) {
+                dayPlans[targetIso].shiftedIn.push({ ...t, movedFrom: DAY_NAMES[d.dow] });
+                log.push(`${dayLabel} (${p.mode.name}): kept essential MVC; shifted P2 "${t.title.slice(0,26)}…" → ${DAY_NAMES[dayPlans[targetIso].dow]}.`);
+              } else {
+                p.excusedCount++;
+              }
+            } else {
+              p.excusedCount++;
+            }
+          });
+          p.tasks = [...kept, ...p.customTasks];
+          return;
+        }
+
+        if (w === 'p1') {
+          const kept = [];
+          sortedBase.forEach(t => {
+            if (t.essentialRank <= 2) {
+              kept.push(t);
+            } else if (t.essentialRank === 3) {
+              const targetIso = findMemberTargetDay(d.iso);
+              if (targetIso) {
+                dayPlans[targetIso].shiftedIn.push({ ...t, movedFrom: DAY_NAMES[d.dow] });
+                log.push(`${dayLabel} (${p.mode.name}): kept core P1; shifted P2 "${t.title.slice(0,26)}…" → ${DAY_NAMES[dayPlans[targetIso].dow]}.`);
+              } else {
+                p.excusedCount++;
+              }
+            } else {
+              p.excusedCount++;
+            }
+          });
+          p.tasks = [...kept, ...p.customTasks];
+          return;
+        }
+
+        if (w === 'host') {
+          const essential = sortedBase.filter(t => t.essentialRank === 1);
+          const hostExtras = getHostTasksForMemberDate(memberId, d.iso).filter(t => !state.hiddenTasks[t.id]);
+          p.tasks = [...essential, ...hostExtras, ...p.customTasks];
+          log.push(`${dayLabel} (${p.mode.name}): focused ${MEMBER_MAP[memberId].short}'s lane on ${p.tasks.length} guest-ready tasks.`);
+          return;
+        }
+
+        if (w === 'p1p2') {
+          p.tasks = [...sortedBase.filter(t => t.essentialRank <= 3), ...p.customTasks];
+          return;
+        }
+
+        p.tasks = [...sortedBase, ...p.customTasks];
+      });
+
+      weekDays.forEach(d => {
+        const p = dayPlans[d.iso];
+        if (p.shiftedIn.length > 0 && ['full', 'power'].includes(p.workload)) {
+          p.tasks = [...p.tasks, ...p.shiftedIn];
+        }
+
+        if (p.workload === 'power') {
+          const target = WORKLOAD_TARGETS.power[memberId];
+          const existingIds = new Set(p.tasks.map(t => t.id));
+          const bonusPool = getPowerBonusTasksForMemberDate(memberId, d.iso, d.dow)
+            .filter(t => !state.hiddenTasks[t.id] && !existingIds.has(t.id));
+
+          let added = 0;
+          for (const bt of bonusPool) {
+            if (p.tasks.length >= target) break;
+            p.tasks.push(bt);
+            added++;
+          }
+          if (added > 0 || p.shiftedIn.length > 0) {
+            const dayLabel = `${DAY_NAMES[d.dow]} (${formatShortDate(d.iso)})`;
+            log.push(`${dayLabel} (⚡ ${p.mode.name}): expanded ${MEMBER_MAP[memberId].short}'s workload to ${p.tasks.length} tasks (+${added} deep-clean/focus${p.shiftedIn.length ? `, +${p.shiftedIn.length} catch-up` : ''}).`);
+          }
+        }
+      });
+
+      return { dayPlans, log };
+    }
+
+    /*************************************************************************
+     * 6. POINTS, MULTI-YEAR STREAKS & SYNC JAR CALCULATIONS
+     *************************************************************************/
+    function calculateStats() {
+      const byMember = { mom: 0, dad: 0, '9yo': 0, '4yo': 0 };
+      let totalPts = 0;
+      const doneByDateMember = {};
+
+      Object.values(state.completed).forEach(c => {
+        if (!c || !c.done) return;
+        totalPts += c.pts || 5;
+        if (byMember[c.memberId] !== undefined) byMember[c.memberId] += (c.pts || 5);
+        if (c.date && isValidISO(c.date)) {
+          if (!doneByDateMember[c.date]) doneByDateMember[c.date] = {};
+          doneByDateMember[c.date][c.memberId] = (doneByDateMember[c.date][c.memberId] || 0) + 1;
+        }
+      });
+
+      let syncBonuses = 0;
+      Object.keys(doneByDateMember).forEach(iso => {
+        const dt = parseISO(iso);
+        const dow = getDow(dt);
+        const allFourClear = MEMBERS.every(m => {
+          const mode = getEffectiveModeForMemberDate(m.id, iso, dow);
+          if (mode.workload === 'free') return true;
+          return (doneByDateMember[iso][m.id] || 0) > 0;
+        });
+        if (allFourClear) {
+          syncBonuses++;
+          totalPts += 15;
+        }
+      });
+
+      const availablePts = Math.max(0, totalPts - (state.spentPoints || 0));
+      return { totalPts, availablePts, byMember, syncBonuses, doneByDateMember };
+    }
+
+    function calculateMemberStreak(memberId, upToIso) {
+      const memberDates = new Set();
+      let earliestDate = null;
+      Object.values(state.completed).forEach(c => {
+        if (c && c.done && c.memberId === memberId && c.date && isValidISO(c.date)) {
+          memberDates.add(c.date);
+          if (!earliestDate || c.date < earliestDate) earliestDate = c.date;
+        }
+      });
+      if (!earliestDate) return 0;
+
+      let streak = 0;
+      let cursor = upToIso;
+      for (let i = 0; i < 3660; i++) {
+        if (cursor < earliestDate) break;
+        const dt = parseISO(cursor);
+        const dow = getDow(dt);
+        const mode = getEffectiveModeForMemberDate(memberId, cursor, dow);
+        if (memberDates.has(cursor) || mode.protectsStreak) {
+          streak++;
+          cursor = addDays(cursor, -1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    /*************************************************************************
+     * 7. RENDER ORCHESTRATOR
+     *************************************************************************/
+    function renderAll() {
+      document.body.classList.toggle('kid-mode', state.kidMode);
+
+      const selYear = parseISO(state.selectedDate).getFullYear();
+      document.getElementById('hdr-year').textContent = selYear;
+      document.title = `Hearth & Rhythm ${selYear} — Family Home Cleaning & Schedule System`;
+
+      const btnAsthma = document.getElementById('btn-asthma');
+      btnAsthma.className = state.asthmaMode ? 'btn btn-active-asthma' : 'btn';
+      document.getElementById('lbl-asthma').textContent = state.asthmaMode ? 'Flare-Up Safe' : 'Standard';
+
+      const btnKid = document.getElementById('btn-kid');
+      btnKid.className = state.kidMode ? 'btn btn-active-kid' : 'btn';
+      document.getElementById('lbl-kid').textContent = state.kidMode ? 'On' : 'Off';
+
+      ['daily', 'schedules', 'deep', 'heatmap', 'home', 'rewards'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('active', state.activeTab === t);
+        document.getElementById(`view-${t}`).classList.toggle('hidden', state.activeTab !== t);
+      });
+
+      if (state.activeTab === 'daily') renderDailyView();
+      if (state.activeTab === 'schedules') renderSchedulesView();
+      if (state.activeTab === 'deep') renderDeepView();
+      if (state.activeTab === 'heatmap') renderHeatmapView();
+      if (state.activeTab === 'home') renderHomeView();
+      if (state.activeTab === 'rewards') renderRewardsView();
+    }
+
+    /*************************************************************************
+     * TAB 1: DAILY CHECKLISTS + LIVE DATE SYNC + FAMILY WORKLOAD PANEL
+     *************************************************************************/
+    function renderDailyView() {
+      const el = document.getElementById('view-daily');
+      const iso = state.selectedDate;
+      const todayIso = getTodayISO();
+      const isViewingToday = iso === todayIso;
+      const dt = parseISO(iso);
+      const dow = getDow(dt);
+      const weekDays = getWeekDates(iso);
+      const stats = calculateStats();
+      const focusMonth = MONTHLY_FOCUS[dt.getMonth()];
+      const familyModeSummary = getFamilyDateModeSummary(iso);
+      const allModes = getAllDayModes();
+
+      const schedules = {};
+      MEMBERS.forEach(m => { schedules[m.id] = computeMemberWeekSchedule(m.id, iso); });
+
+      let familyTotalTasks = 0, familyTotalMins = 0;
+      const memberCounts = {};
+      MEMBERS.forEach(m => {
+        const plan = schedules[m.id].dayPlans[iso];
+        const mins = plan.tasks.reduce((s, t) => s + t.mins, 0);
+        memberCounts[m.id] = { count: plan.tasks.length, mins, mode: plan.mode };
+        familyTotalTasks += plan.tasks.length;
+        familyTotalMins += mins;
+      });
+
+      const intensityPct = Math.min(100, Math.round((familyTotalTasks / 21) * 100));
+      const intensityColor = familyTotalTasks === 0 ? '#D4A359'
+        : familyTotalTasks <= 5 ? '#5C7C82'
+        : familyTotalTasks <= 11 ? '#6B8269'
+        : familyTotalTasks <= 15 ? '#4F644D'
+        : '#C46B48';
+      const intensityLabel = familyTotalTasks === 0 ? 'Chore-Free'
+        : familyTotalTasks <= 5 ? 'Light / Gentle'
+        : familyTotalTasks <= 11 ? 'Rest / Focused'
+        : familyTotalTasks <= 15 ? 'Standard Balanced'
+        : 'High-Output Power';
+
+      const activeModeLabel = familyModeSummary.allSame
+        ? `${familyModeSummary.activeMode.emoji} ${familyModeSummary.activeMode.name}`
+        : '🎨 Mixed Individual Modes';
+
+      document.getElementById('print-subtitle').textContent =
+        `${formatNiceDate(iso)} · Day Mode: ${activeModeLabel} (${familyTotalTasks} tasks, ~${familyTotalMins}m) · Focus Room: ${focusMonth.room}`;
+
+      const visibleMembers = state.memberFilter === 'all' ? MEMBERS : MEMBERS.filter(m => m.id === state.memberFilter);
+
+      let totalTasks = 0, doneTasks = 0;
+      visibleMembers.forEach(m => {
+        const plan = schedules[m.id].dayPlans[iso];
+        plan.tasks.forEach(t => {
+          totalTasks++;
+          if (state.completed[t.id]?.done) doneTasks++;
+        });
+      });
+      const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 100;
+
+      el.innerHTML = `
+        <!-- Date Navigator, Week Strip & Family Day Mode Control -->
+        <div class="card no-print">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button class="btn" onclick="stepDate(-1)">← Prev</button>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 style="font-size:1.35rem;">${formatNiceDate(iso)}</h2>
+                  ${isViewingToday ? `<span class="badge badge-today">Today</span>` : ''}
+                </div>
+                <p class="text-xs text-muted">${WEEK_THEMES[dow]} · ${focusMonth.name} Focus: <strong>${focusMonth.room}</strong></p>
+              </div>
+              <button class="btn" onclick="stepDate(1)">Next →</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              ${!isViewingToday ? `<button class="btn btn-accent" onclick="jumpToToday()" title="Return to today (${formatShortDate(todayIso)})">📍 Jump to Today</button>` : ''}
+              <input type="date" class="input" style="width:auto;" value="${iso}" onchange="jumpToDate(this.value)" />
+              <button class="btn btn-soft-sage" onclick="switchTab('schedules')">🗓️ Weekly Planner</button>
+              <button class="btn btn-soft-terra" onclick="loadSampleBusyWeek()">⚡ Sample Busy Week</button>
+            </div>
+          </div>
+
+          <!-- Mon-Sun Week Strip (Works across month & year boundaries) -->
+          <div class="week-strip mt-3">
+            ${weekDays.map(d => {
+              const dayTotal = MEMBERS.reduce((sum, m) => sum + schedules[m.id].dayPlans[d.iso].tasks.length, 0);
+              const famSummary = getFamilyDateModeSummary(d.iso);
+              const isTodayPill = d.iso === todayIso;
+              const badgeVisual = famSummary.allSame
+                ? `${famSummary.activeMode.emoji} ${dayTotal}t`
+                : `🎨 ${dayTotal}t`;
+              return `
+                <button class="day-pill ${d.iso === iso ? 'selected' : ''} ${isTodayPill ? 'is-today' : ''}" onclick="jumpToDate('${d.iso}')" title="${formatNiceDate(d.iso)} · ${dayTotal} family tasks">
+                  <span class="text-xs font-bold">${DAY_NAMES[d.dow]}${isTodayPill ? '<span class="today-dot" title="Today"></span>' : ''}</span>
+                  <span class="text-xs text-muted">${formatShortDate(d.iso)}</span>
+                  <span style="font-size:0.72rem; font-weight:700;">${badgeVisual}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- FAMILY-WIDE DAY MODE WORKLOAD PANEL -->
+          <div class="family-mode-panel">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <strong class="text-sm">🎛️ Family Day Mode</strong>
+                  <span class="badge" style="background:${familyModeSummary.allSame ? familyModeSummary.activeMode.soft : 'var(--linen)'}; color:${familyModeSummary.allSame ? familyModeSummary.activeMode.color : 'var(--espresso)'}; border:1px solid var(--border);">
+                    ${activeModeLabel}
+                  </span>
+                  <span class="text-xs font-bold" style="color:${intensityColor};">
+                    ${familyTotalTasks} family tasks · ~${familyTotalMins} min (${intensityLabel})
+                  </span>
+                </div>
+                <p class="text-xs text-muted mt-1">
+                  Select a Day Mode below to dynamically scale every family member's workload for ${formatShortDate(iso)}. Use <strong>Change Mode</strong> on any card to override just one person.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-muted">Load:</span>
+                <div class="intensity-track" title="Family workload intensity: ${intensityPct}%">
+                  <div class="intensity-fill" style="width:${intensityPct}%; background:${intensityColor};"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- One-Click Family Day Mode Selector Pills -->
+            <div class="flex flex-wrap gap-1 mt-2">
+              ${allModes.map(md => {
+                const isActive = familyModeSummary.allSame && familyModeSummary.activeMode.id === md.id;
+                const tgt = WORKLOAD_TARGETS[md.workload] || WORKLOAD_TARGETS.full;
+                const estCount = tgt.mom + tgt.dad + tgt['9yo'] + tgt['4yo'];
+                return `
+                  <button class="mode-pill ${isActive ? 'active' : ''}"
+                    style="${isActive ? `background:${md.soft}; color:${md.color}; border-color:${md.color};` : ''}"
+                    onclick="setFamilyDateMode('${iso}', '${md.id}')"
+                    title="${escHtml(md.desc)}">
+                    <span>${md.emoji}</span>
+                    <span>${escHtml(md.name.replace(' Day', ''))}</span>
+                    <span class="text-xs" style="opacity:0.75;">(${estCount})</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Per-Member Workload Balance Breakdown -->
+            <div class="flex flex-wrap items-center gap-2 mt-2" style="padding-top:10px; border-top:1px dashed var(--border);">
+              <span class="text-xs text-muted font-semi">Balanced Split:</span>
+              ${MEMBERS.map(m => {
+                const mc = memberCounts[m.id];
+                return `
+                  <span class="balance-chip" style="border-color:${m.color}44;">
+                    <span>${m.avatar} ${m.short}:</span>
+                    <strong style="color:${m.color};">${mc.count} ${mc.count === 1 ? 'task' : 'tasks'}</strong>
+                    <span class="text-muted">(${mc.mins}m)</span>
+                  </span>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Member Filter & Completion Progress -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-3" style="padding-top:12px; border-top:1px solid var(--border);">
+            <div class="flex flex-wrap items-center gap-1">
+              <button class="btn btn-sm ${state.memberFilter==='all' ? 'btn-primary' : ''}" onclick="setMemberFilter('all')">🏡 All Family</button>
+              ${MEMBERS.map(m => `
+                <button class="btn btn-sm ${state.memberFilter===m.id ? 'btn-primary' : ''}" onclick="setMemberFilter('${m.id}')">${m.avatar} ${m.name}</button>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-2" style="min-width:230px;">
+              <div class="progress-track" style="flex:1;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <span class="text-xs font-bold" style="color:var(--sage-dark);">${doneTasks}/${totalTasks} (${pct}%) · ⭐ ${stats.availablePts} pts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Member Lanes -->
+        <div class="grid grid-2 mt-4">
+          ${visibleMembers.map(m => renderMemberDailyLane(m, schedules[m.id].dayPlans[iso], iso)).join('')}
+        </div>
+      `;
+    }
+
+    function renderMemberDailyLane(m, plan, iso) {
+      const mode = plan.mode;
+      const totalMins = plan.tasks.reduce((s, t) => s + t.mins, 0);
+      const doneCount = plan.tasks.filter(t => state.completed[t.id]?.done).length;
+      const hasPersonalOverride = !!state.memberDateModes[m.id]?.[iso];
+
+      return `
+        <div class="card ${m.isKid ? 'lane-kid' : ''}" style="border-top:4px solid ${m.color};">
+          <div class="flex flex-wrap items-start justify-between gap-2" style="border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span style="font-size:1.25rem;">${m.avatar}</span>
+                <h3 style="font-size:1.15rem;">${m.name}</h3>
+                <span class="badge" style="background:${mode.soft}; color:${mode.color}; border:1px solid ${mode.color}44;">
+                  ${mode.emoji} ${escHtml(mode.name)}
+                </span>
+                ${hasPersonalOverride ? `<span class="badge" style="background:var(--linen); color:var(--muted-text);">Solo Override</span>` : ''}
+              </div>
+              <p class="text-xs text-muted mt-1">
+                ${plan.workload === 'free'
+                  ? 'Total chore-free day · Streak protected!'
+                  : `${doneCount}/${plan.tasks.length} done · ~${totalMins} min${plan.excusedCount > 0 ? ` · ${plan.excusedCount} paused` : ''}`}
+              </p>
+            </div>
+            <div class="flex items-center gap-1 no-print">
+              <button class="btn btn-sm" onclick="openQuickModeModal('${m.id}', '${iso}')" title="Override ${m.name}'s Day Mode without affecting others">
+                Change Mode
+              </button>
+              <button class="btn btn-sm btn-soft-sage" onclick="openAddTaskModal('${m.id}', '${iso}')" title="Add task for ${m.name}">
+                + Task
+              </button>
+            </div>
+          </div>
+
+          ${plan.events.length > 0 ? `
+            <div class="flex flex-wrap gap-1 mt-2">
+              ${plan.events.map(ev => `
+                <span class="badge" style="background:${m.soft}; color:${m.color};">${ev.icon} ${escHtml(ev.title)}</span>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="flex-col gap-2 mt-3">
+            ${plan.workload === 'free' ? `
+              <div class="card-soft" style="text-align:center; padding:24px 16px; background:${mode.soft}; border-color:${mode.color}44;">
+                <div style="font-size:2rem;">${mode.emoji}</div>
+                <h4 style="margin-top:6px; color:${mode.color};">${escHtml(mode.name)} for ${m.name}!</h4>
+                <p class="text-xs text-muted mt-1">All chores are excused today and your streak is automatically protected. Enjoy!</p>
+              </div>
+            ` : plan.tasks.length === 0 ? `
+              <p class="text-xs text-muted" style="padding:16px; text-align:center;">No tasks scheduled in ${m.name}'s lane today.</p>
+            ` : plan.tasks.map(t => renderTaskRow(t, m, iso)).join('')}
+          </div>
+
+          ${plan.workload !== 'free' ? `
+            <div class="flex items-center justify-between mt-3 no-print" style="padding-top:10px; border-top:1px dashed var(--border);">
+              <span class="text-xs text-muted">Need just ${m.short}'s lane lighter?</span>
+              <button class="btn btn-sm btn-soft-ochre" onclick="setMemberDateMode('${m.id}', '${iso}', '${plan.workload==='mvc' ? 'standard' : 'light'}')">
+                ${plan.workload==='mvc' ? '↩ Back to Standard' : '🛡️ 1-Task MVC Escape Hatch'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderTaskRow(t, m, iso) {
+      const isDone = !!state.completed[t.id]?.done;
+      const useAsthmaSwap = state.asthmaMode && m.id === '9yo' && t.asthmaFlag && t.asthmaSwap;
+      const displayTitle = useAsthmaSwap ? t.asthmaSwap : t.title;
+      const prioCls = t.priority === 'P1' ? 'badge-p1' : (t.priority === 'P2' ? 'badge-p2' : 'badge-p3');
+      const extraCls = t.isPower ? 'power-extra' : (t.isHost ? 'host-extra' : '');
+
+      return `
+        <div class="task-row ${isDone ? 'done' : ''} ${extraCls}">
+          <button class="task-check ${isDone ? 'checked' : ''}" onclick="toggleTaskDone('${t.id}', '${m.id}', '${iso}', ${t.pts})">
+            ${isDone ? '✓' : ''}
+          </button>
+          <div style="flex:1; min-width:0;">
+            <div class="flex items-start justify-between gap-2">
+              <div class="task-title text-sm font-semi">
+                ${t.icon ? `<span style="margin-right:4px;">${t.icon}</span>` : ''}${escHtml(displayTitle)}
+              </div>
+              <button class="text-xs text-muted no-print" onclick="hideOrDeleteTask('${m.id}', '${iso}', '${t.id}', ${!!t.isCustom})" title="Hide or remove from ${m.name}'s lane">✕</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 mt-1">
+              <span class="badge ${prioCls}">${t.priority} · ${t.pts}pt</span>
+              <span class="text-xs text-muted">⏱ ${t.mins}m · ${escHtml(t.room)}</span>
+              ${t.mvc ? `<span class="badge" style="background:var(--slate-soft); color:var(--slate);">Essential</span>` : ''}
+              ${t.isPower ? `<span class="badge badge-power">⚡ Power Extra</span>` : ''}
+              ${t.isHost ? `<span class="badge badge-host">🏡 Host Prep</span>` : ''}
+              ${t.recoveryGentle ? `<span class="badge badge-4yo">🫖 Gentle Care</span>` : ''}
+              ${t.surface ? `<span class="surface-tip" title="${escHtml(t.surface)}">🪵 Surface Care</span>` : ''}
+              ${useAsthmaSwap ? `<span class="badge badge-mom">🌬️ Asthma-Safe Swap</span>` : ''}
+              ${t.movedFrom ? `<span class="badge badge-dad">↳ Shifted from ${t.movedFrom}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * TAB 2: FAMILY-WIDE & INDEPENDENT PER-MEMBER SCHEDULES & DAY MODES
+     *************************************************************************/
+    function renderSchedulesView() {
+      const el = document.getElementById('view-schedules');
+      const weekDays = getWeekDates(state.selectedDate);
+      const weekTitle = formatWeekRange(weekDays);
+      const activeTab = state.scheduleMemberTab;
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 style="font-size:1.45rem;">Family Workload Planner &amp; Independent Schedules</h2>
+              <p class="text-xs text-muted">Week of <strong>${weekTitle}</strong> · Control the entire family's Day Modes at once, or customize any single person independently.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-sm" onclick="stepDate(-7)">← Prev Week</button>
+              <button class="btn btn-sm" onclick="jumpToToday()">📍 This Week</button>
+              <button class="btn btn-sm" onclick="stepDate(7)">Next Week →</button>
+              <button class="btn btn-soft-terra" onclick="loadSampleBusyWeek()">⚡ Sample Busy Week</button>
+              <button class="btn btn-primary" onclick="openCustomDayModeModal()">+ Custom Day Type</button>
+            </div>
+          </div>
+
+          <div class="guarantee-banner mt-3">
+            <span style="font-size:1.2rem;">🎛️</span>
+            <div>
+              <strong>Dual Control System:</strong> Use the <strong>Whole-Family Row</strong> (or the Daily Checklist bar) to shift everyone's workload together (Light → Standard → Power), OR open an individual tab below to adjust <strong>only</strong> that person without affecting anyone else.
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-3" style="padding-top:12px; border-top:1px solid var(--border);">
+            <button class="btn ${activeTab==='overview' ? 'btn-primary' : ''}" onclick="setScheduleMemberTab('overview')">
+              🏡 Family-Wide Overview
+            </button>
+            ${MEMBERS.map(m => `
+              <button class="btn ${activeTab===m.id ? 'btn-primary' : ''}" onclick="setScheduleMemberTab('${m.id}')">
+                ${m.avatar} ${m.name}'s Schedule
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          ${activeTab === 'overview'
+            ? renderSideBySideOverview(weekDays)
+            : renderIndividualMemberSchedule(MEMBER_MAP[activeTab], weekDays)}
+        </div>
+
+        <div class="card mt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 style="font-size:1.15rem;">Day Mode Workload Matrix &amp; Custom Day Types</h3>
+              <p class="text-xs text-muted">Every Day Mode scales task counts and responsibilities logically across Mom, Dad, 9yo, and 4yo.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="openCustomDayModeModal()">+ Create Custom Day Type</button>
+          </div>
+          <div class="grid grid-4 mt-2">
+            ${getAllDayModes().map(mode => {
+              const isCustom = mode.id.startsWith('custom-');
+              const tgt = WORKLOAD_TARGETS[mode.workload] || WORKLOAD_TARGETS.full;
+              const sumTasks = tgt.mom + tgt.dad + tgt['9yo'] + tgt['4yo'];
+              return `
+                <div class="card-soft" style="background:${mode.soft}; border-color:${mode.color}44;">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm" style="color:${mode.color};">${mode.emoji} ${escHtml(mode.name)}</span>
+                    ${isCustom ? `<button class="text-xs text-muted" onclick="deleteCustomDayMode('${mode.id}')" title="Delete custom day type">✕</button>` : ''}
+                  </div>
+                  <div class="text-xs font-bold mt-1" style="color:var(--espresso);">
+                    ${sumTasks} tasks · Mom ${tgt.mom} / Dad ${tgt.dad} / 9yo ${tgt['9yo']} / 4yo ${tgt['4yo']}
+                  </div>
+                  <p class="text-xs text-muted mt-1">${escHtml(mode.desc)}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIndividualMemberSchedule(m, weekDays) {
+      const sched = computeMemberWeekSchedule(m.id, state.selectedDate);
+      const allModes = getAllDayModes();
+      const todayIso = getTodayISO();
+
+      return `
+        <div class="flex-col gap-4">
+          <div class="card" style="border-top:4px solid ${m.color};">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <h3 style="font-size:1.2rem;">${m.avatar} ${m.name}'s Independent Week (${formatWeekRange(weekDays)})</h3>
+                <p class="text-xs text-muted">Changes here override ONLY ${m.name}'s schedule and never alter anyone else's duties.</p>
+              </div>
+              <button class="btn btn-sm" onclick="clearMemberWeekOverrides('${m.id}')">↺ Reset ${m.short}'s Week</button>
+            </div>
+
+            <div class="grid grid-4 mt-3">
+              ${weekDays.map(d => {
+                const plan = sched.dayPlans[d.iso];
+                const mins = plan.tasks.reduce((s, t) => s + t.mins, 0);
+                const isTodayCard = d.iso === todayIso;
+                return `
+                  <div class="card-soft" style="background:var(--cream); ${isTodayCard ? 'border-color:var(--terracotta);' : ''}">
+                    <div class="flex items-center justify-between mb-2">
+                      <strong>${DAY_NAMES[d.dow]} <span class="text-xs text-muted">${formatShortDate(d.iso)}</span>${isTodayCard ? ' <span class="badge badge-today" style="padding:1px 6px;">Today</span>' : ''}</strong>
+                      <span class="text-xs font-bold" style="color:${m.color};">${plan.tasks.length}t · ${mins}m</span>
+                    </div>
+                    <label class="field-label">Day Mode</label>
+                    <select class="select text-xs" onchange="setMemberDateMode('${m.id}', '${d.iso}', this.value)">
+                      ${allModes.map(md => `<option value="${md.id}" ${plan.mode.id===md.id ? 'selected' : ''}>${md.emoji} ${escHtml(md.name)}</option>`).join('')}
+                    </select>
+
+                    <div class="mt-2 flex-col gap-1">
+                      ${plan.events.map(ev => `
+                        <div class="flex items-center justify-between text-xs" style="background:${m.soft}; color:${m.color}; padding:4px 8px; border-radius:8px;">
+                          <span>${ev.icon} ${escHtml(ev.title)}</span>
+                          <button onclick="removeMemberEvent('${m.id}', '${d.iso}', '${ev.id}')" style="font-weight:700;">×</button>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <button class="btn btn-sm mt-2" style="width:100%;" onclick="openAddEventModal('${m.id}', '${d.iso}')">+ Add ${m.short}'s Event</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="card-soft mt-3" style="background:${m.soft}; border-color:${m.color}44;">
+              <strong class="text-xs" style="color:${m.color};">✨ ${m.name}'s Smart Workload Log:</strong>
+              ${sched.log.length === 0
+                ? `<p class="text-xs text-muted mt-1">${m.name}'s week is running smoothly on their balanced standard rhythm.</p>`
+                : `<ul class="text-xs mt-1" style="padding-left:18px; color:var(--espresso);">${sched.log.map(l => `<li>${escHtml(l)}</li>`).join('')}</ul>`}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.1rem;">${m.avatar} ${m.name}'s Default Weekly Rhythm (Mon–Sun)</h3>
+            <p class="text-xs text-muted mb-2">Set ${m.name}'s recurring default Day Modes for every week of the year.</p>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(135px, 1fr));">
+              ${DAY_NAMES.map((dn, idx) => {
+                const curDef = state.memberWeekdayDefaults[m.id][idx] || 'standard';
+                return `
+                  <div class="card-soft">
+                    <label class="field-label">${DAY_FULL[idx]}</label>
+                    <select class="select text-xs" onchange="setMemberWeekdayDefault('${m.id}', ${idx}, this.value)">
+                      ${allModes.map(md => `<option value="${md.id}" ${curDef===md.id ? 'selected' : ''}>${md.emoji} ${escHtml(md.name)}</option>`).join('')}
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSideBySideOverview(weekDays) {
+      const schedules = {};
+      MEMBERS.forEach(m => { schedules[m.id] = computeMemberWeekSchedule(m.id, state.selectedDate); });
+      const allModes = getAllDayModes();
+      const todayIso = getTodayISO();
+
+      return `
+        <div class="card" style="overflow-x:auto;">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 style="font-size:1.15rem;">Family-Wide Weekly Workload Board</h3>
+              <p class="text-xs text-muted">Change the top <strong>Whole Family</strong> row to adjust everyone's workload together, or adjust any individual cell independently.</p>
+            </div>
+            <button class="btn btn-sm" onclick="clearWholeWeekOverrides()">↺ Reset Whole Week</button>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:0.78rem; min-width:780px;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border); text-align:left;">
+                <th style="padding:10px 8px;">Member</th>
+                ${weekDays.map(d => `<th style="padding:10px 8px; ${d.iso===todayIso ? 'color:var(--terracotta);' : ''}">${DAY_NAMES[d.dow]} <span class="${d.iso===todayIso ? 'font-bold' : 'text-muted'}">${formatShortDate(d.iso)}</span>${d.iso===todayIso ? ' ●' : ''}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#FAF6EF; border-bottom:2px solid var(--border);">
+                <td style="padding:10px 8px; font-weight:700; color:var(--sage-dark);">🏡 Whole Family</td>
+                ${weekDays.map(d => {
+                  const fam = getFamilyDateModeSummary(d.iso);
+                  const totalT = MEMBERS.reduce((s, m) => s + schedules[m.id].dayPlans[d.iso].tasks.length, 0);
+                  const totalM = MEMBERS.reduce((s, m) => s + schedules[m.id].dayPlans[d.iso].tasks.reduce((a, t) => a + t.mins, 0), 0);
+                  return `
+                    <td style="padding:8px;">
+                      <select class="select text-xs" style="padding:5px 6px; font-weight:600;" onchange="if(this.value) setFamilyDateMode('${d.iso}', this.value)">
+                        ${!fam.allSame ? `<option value="" selected>🎨 Mixed</option>` : ''}
+                        ${allModes.map(md => `<option value="${md.id}" ${fam.allSame && fam.activeMode.id===md.id ? 'selected' : ''}>${md.emoji} ${escHtml(md.name.replace(' Day',''))}</option>`).join('')}
+                      </select>
+                      <div class="text-xs font-bold mt-1" style="color:var(--sage-dark);">${totalT} tasks · ${totalM}m</div>
+                    </td>
+                  `;
+                }).join('')}
+              </tr>
+
+              ${MEMBERS.map(m => `
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:10px 8px; font-weight:700;">${m.avatar} ${m.name}</td>
+                  ${weekDays.map(d => {
+                    const p = schedules[m.id].dayPlans[d.iso];
+                    const mins = p.tasks.reduce((s, t) => s + t.mins, 0);
+                    return `
+                      <td style="padding:8px;">
+                        <button class="badge" style="background:${p.mode.soft}; color:${p.mode.color}; border:1px solid ${p.mode.color}44;"
+                          onclick="openQuickModeModal('${m.id}', '${d.iso}')" title="Click to change only ${m.name}'s mode">
+                          ${p.mode.emoji} ${escHtml(p.mode.name.split(' ')[0])}
+                        </button>
+                        <div class="text-xs text-muted mt-1">${p.tasks.length} tasks · ${mins}m</div>
+                      </td>
+                    `;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * TAB 3: WEEKLY, MONTHLY DEEP CLEANS & QUARTERLY RESETS (YEAR-AWARE)
+     *************************************************************************/
+    function renderDeepView() {
+      const el = document.getElementById('view-deep');
+      const mIdx = state.deepCleanMonth;
+      const yr = state.deepCleanYear || parseISO(state.selectedDate).getFullYear();
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 style="font-size:1.4rem;">Monthly 4-Week Deep-Clean Cadence (${yr})</h2>
+              <p class="text-xs text-muted">Track your 4-week deep-clean rhythm for any month and year (Power Days automatically draw from these!).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button class="btn btn-sm" onclick="state.deepCleanYear=${yr - 1}; saveState(); renderDeepView();">← ${yr - 1}</button>
+              <select class="select" style="width:auto;" onchange="state.deepCleanMonth=Number(this.value); saveState(); renderDeepView();">
+                ${MONTHLY_FOCUS.map(m => `<option value="${m.month}" ${m.month===mIdx ? 'selected' : ''}>${m.name} ${yr} (${m.room})</option>`).join('')}
+              </select>
+              <button class="btn btn-sm" onclick="state.deepCleanYear=${yr + 1}; saveState(); renderDeepView();">${yr + 1} →</button>
+            </div>
+          </div>
+          <div class="grid grid-4 mt-3">
+            ${MONTHLY_CADENCE.map(c => `
+              <div class="card-soft">
+                <h4 style="font-size:0.95rem;">${c.icon} ${c.title}</h4>
+                <div class="flex-col gap-2 mt-2">
+                  ${c.tasks.map((t, i) => {
+                    const k = deepTaskKey(yr, mIdx, c.week, i);
+                    const chk = !!state.deepDone[k];
+                    return `
+                      <label class="flex items-start gap-2 text-xs" style="cursor:pointer;">
+                        <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleBucket('deepDone','${k}')" style="margin-top:3px;">
+                        <span style="${chk ? 'text-decoration:line-through; color:var(--muted-text);' : ''}">${t}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h2 style="font-size:1.35rem;">12-Month Focus Room Rotation (${yr})</h2>
+          <p class="text-xs text-muted mb-2">One mapped area per month for a deeper declutter and flow refresh.</p>
+          <div class="grid grid-4 mt-2">
+            ${MONTHLY_FOCUS.map(m => {
+              const k = focusRoomKey(yr, m.month);
+              const chk = !!state.focusDone[k];
+              return `
+                <label class="card-soft flex items-center justify-between gap-2" style="cursor:pointer; ${chk ? 'background:var(--sage-soft); border-color:var(--sage);' : ''}">
+                  <div>
+                    <div class="text-xs text-muted">${m.name} ${yr}</div>
+                    <strong class="text-sm">${m.room}</strong>
+                  </div>
+                  <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleBucket('focusDone','${k}')" style="width:18px; height:18px;">
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h2 style="font-size:1.35rem;">Q1–Q4 Seasonal Resets (${yr})</h2>
+          <div class="grid grid-2 mt-3">
+            ${QUARTERLY_RESETS.map(q => `
+              <div class="card-soft">
+                <h4 style="font-size:1rem;">${q.icon} ${q.title}</h4>
+                <div class="flex-col gap-2 mt-2">
+                  ${q.items.map((item, i) => {
+                    const k = quarterlyTaskKey(yr, q.id, i);
+                    const chk = !!state.quarterlyDone[k];
+                    return `
+                      <label class="flex items-start gap-2 text-xs" style="cursor:pointer;">
+                        <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleBucket('quarterlyDone','${k}')" style="margin-top:3px;">
+                        <span style="${chk ? 'text-decoration:line-through; color:var(--muted-text);' : ''}">${item}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * TAB 4: DYNAMIC MULTI-YEAR & LEAP-YEAR HEAT-MAP DASHBOARD
+     *************************************************************************/
+    function renderHeatmapView() {
+      const el = document.getElementById('view-heatmap');
+      const filter = state.heatmapMember;
+      const yr = state.heatmapYear || parseISO(state.selectedDate).getFullYear();
+      const todayIso = getTodayISO();
+      const todayYear = parseISO(todayIso).getFullYear();
+      const daysInYear = isLeapYear(yr) ? 366 : 365;
+
+      const streakHtml = MEMBERS.map(m => {
+        const s = calculateMemberStreak(m.id, todayIso);
+        return `
+          <div class="card-soft" style="border-left:4px solid ${m.color};">
+            <div class="text-xs text-muted">${m.avatar} ${m.name} Current Streak</div>
+            <div style="font-size:1.35rem; font-weight:700; color:${m.color};">🔥 ${s} ${s === 1 ? 'day' : 'days'}</div>
+          </div>
+        `;
+      }).join('');
+
+      const monthsHtml = MONTHLY_FOCUS.map((m, mIdx) => {
+        // Automatically handles 29-day February in leap years (e.g., 2028, 2032)
+        const daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
+        const firstDow = getDow(new Date(yr, mIdx, 1, 12, 0, 0));
+        let cells = '';
+        for (let p = 0; p < firstDow; p++) cells += `<div></div>`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${yr}-${String(mIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const dow = getDow(parseISO(iso));
+          let count = 0;
+          if (filter === 'all') {
+            count = Object.values(state.completed).filter(c => c.done && c.date === iso).length;
+          } else {
+            count = Object.values(state.completed).filter(c => c.done && c.date === iso && c.memberId === filter).length;
+          }
+          let cls = 'hm-cell';
+          if (filter === 'all') {
+            if (count >= 12) cls += ' hm-lvl-3';
+            else if (count >= 5) cls += ' hm-lvl-2';
+            else if (count >= 1) cls += ' hm-lvl-1';
+            else if (MEMBERS.every(mem => getEffectiveModeForMemberDate(mem.id, iso, dow).protectsStreak)) cls += ' hm-saved';
+          } else {
+            if (count >= 4) cls += ' hm-lvl-3';
+            else if (count >= 2) cls += ' hm-lvl-2';
+            else if (count >= 1) cls += ' hm-lvl-1';
+            else if (getEffectiveModeForMemberDate(filter, iso, dow).protectsStreak) cls += ' hm-saved';
+          }
+          if (iso === todayIso) cls += ' hm-today';
+
+          cells += `<button class="${cls}" onclick="jumpToDate('${iso}'); switchTab('daily');" title="${m.name} ${day}, ${yr}${iso === todayIso ? ' (Today)' : ''} · ${count} tasks done">${day}</button>`;
+        }
+
+        return `
+          <div class="card-soft" style="background:var(--cream);">
+            <div class="flex items-center justify-between mb-2">
+              <strong class="serif">${m.name}</strong>
+              <span class="badge badge-p2">${m.room}</span>
+            </div>
+            <div class="hm-grid text-xs text-muted" style="text-align:center; margin-bottom:4px;">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+            <div class="hm-grid">${cells}</div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 style="font-size:1.45rem;">${yr} Progress Heat-Map (${daysInYear} Days${isLeapYear(yr) ? ' · Leap Year' : ''})</h2>
+              <p class="text-xs text-muted">Click any date to jump right to that day's checklist. Today is outlined in terracotta.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-1">
+                <button class="btn btn-sm" onclick="state.heatmapYear=${yr - 1}; renderHeatmapView();">← ${yr - 1}</button>
+                ${yr !== todayYear ? `<button class="btn btn-sm btn-accent" onclick="state.heatmapYear=${todayYear}; renderHeatmapView();">📍 ${todayYear}</button>` : ''}
+                <button class="btn btn-sm" onclick="state.heatmapYear=${yr + 1}; renderHeatmapView();">${yr + 1} →</button>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <button class="btn btn-sm ${filter==='all' ? 'btn-primary' : ''}" onclick="state.heatmapMember='all'; renderHeatmapView();">All Family</button>
+                ${MEMBERS.map(m => `
+                  <button class="btn btn-sm ${filter===m.id ? 'btn-primary' : ''}" onclick="state.heatmapMember='${m.id}'; renderHeatmapView();">${m.avatar} ${m.short}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-4 mt-3">${streakHtml}</div>
+          <div class="grid grid-4 mt-4">${monthsHtml}</div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * TAB 5: HOME & SURFACE CARE DIRECTORY (1,365 SQ FT)
+     *************************************************************************/
+    function renderHomeView() {
+      const el = document.getElementById('view-home');
+      el.innerHTML = `
+        <div class="card">
+          <h2 style="font-size:1.45rem;">1,365 sq ft Home &amp; Surface Care Directory</h2>
+          <p class="text-xs text-muted mb-2">Exact care rules for your Old Hardwood, Wood-Look Vinyl, Linoleum, and Carpeted areas—plus Asthma-Safe protocols.</p>
+          <div class="grid grid-3 mt-3">
+            ${ROOMS.map(r => `
+              <div class="card-soft" style="background:var(--cream);">
+                <div class="flex items-center justify-between">
+                  <h4 style="font-size:1rem;">${r.icon} ${r.name}</h4>
+                  <span class="badge badge-p2">${r.traffic}</span>
+                </div>
+                <div class="text-xs font-bold mt-1" style="color:var(--sage-dark);">${r.surface}</div>
+                <div class="text-xs mt-2 flex-col gap-1">
+                  <p><strong style="color:var(--sage-dark);">✓ Safe Care:</strong> ${r.dos}</p>
+                  <p><strong style="color:var(--terracotta);">✕ Avoid:</strong> ${r.donts}</p>
+                  <p style="background:var(--terracotta-soft); color:var(--terracotta); padding:6px 8px; border-radius:8px; margin-top:4px;"><strong>🌬️ Asthma:</strong> ${r.asthma}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h2 style="font-size:1.35rem;">3 Zone Supply Micro-Kits</h2>
+          <p class="text-xs text-muted mb-2">Keep supplies right where you use them—no hauling caddies up and down the stairs.</p>
+          <div class="grid grid-3 mt-2">
+            ${SUPPLY_KITS.map(kit => `
+              <div class="card-soft">
+                <h4 style="font-size:1rem;">${kit.icon} ${kit.title}</h4>
+                <div class="flex-col gap-2 mt-2">
+                  ${kit.items.map((item, i) => {
+                    const k = `${kit.id}-${i}`;
+                    const chk = !!state.kitDone[k];
+                    return `
+                      <label class="flex items-start gap-2 text-xs" style="cursor:pointer;">
+                        <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleBucket('kitDone','${k}')" style="margin-top:3px;">
+                        <span style="${chk ? 'text-decoration:line-through; color:var(--muted-text);' : ''}">${item}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * TAB 6: FAMILY REWARDS & MOTIVATION HUB
+     *************************************************************************/
+    function renderRewardsView() {
+      const el = document.getElementById('view-rewards');
+      const stats = calculateStats();
+
+      el.innerHTML = `
+        <div class="card" style="background:linear-gradient(135deg, var(--sage), var(--sage-dark)); color:var(--cream); border:none;">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs" style="opacity:0.85; text-transform:uppercase; letter-spacing:0.06em;">Shared Family Reward Jar</div>
+              <h2 style="font-size:2.2rem; margin-top:4px;">⭐ ${stats.availablePts} <span style="font-size:1rem; font-weight:400;">available pts</span></h2>
+              <p class="text-xs mt-1" style="opacity:0.9;">Lifetime: ${stats.totalPts} pts · Whole-Family Sync Bonuses (+15pt): ${stats.syncBonuses}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${MEMBERS.map(m => `
+                <div style="background:rgba(255,253,249,0.16); padding:10px 14px; border-radius:14px; text-align:center; min-width:85px;">
+                  <div>${m.avatar}</div>
+                  <div class="text-xs font-semi">${m.short}</div>
+                  <div class="text-sm font-bold">${stats.byMember[m.id]} pts</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-4 mb-2">
+          <div>
+            <h3 style="font-size:1.3rem;">Family &amp; Parent Reward Menu</h3>
+            <p class="text-xs text-muted">Zero-Cost, Low-Cost ($10–$30), and Splurge ($50+) treats for kids AND parents.</p>
+          </div>
+          <button class="btn btn-accent" onclick="openCustomRewardModal()">+ Add Custom Reward</button>
+        </div>
+
+        <div class="grid grid-3">
+          ${state.rewards.map(r => {
+            const canAfford = stats.availablePts >= r.pts;
+            return `
+              <div class="card flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="badge badge-p3">${escHtml(r.tier)}</span>
+                    <span class="text-xs text-muted">${escHtml(r.cost)} · ${escHtml(r.forWho)}</span>
+                  </div>
+                  <h4 style="font-size:1rem;">${escHtml(r.title)}</h4>
+                </div>
+                <div class="flex items-center justify-between" style="padding-top:10px; border-top:1px solid var(--border);">
+                  <strong style="color:var(--sage-dark);">⭐ ${r.pts} pts</strong>
+                  <button class="btn btn-sm ${canAfford ? 'btn-primary' : ''}" ${!canAfford ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : ''} onclick="redeemReward('${r.id}')">
+                    ${canAfford ? 'Redeem Treat' : `Need ${r.pts - stats.availablePts} more`}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${state.redeemed.length > 0 ? `
+          <div class="card mt-4">
+            <h3 style="font-size:1.1rem; margin-bottom:10px;">🎉 Redemption History</h3>
+            <div class="flex-col gap-2">
+              ${state.redeemed.map(item => `
+                <div class="card-soft flex items-center justify-between text-xs">
+                  <span><strong>${escHtml(item.title)}</strong> <span class="text-muted">(${escHtml(item.date)})</span></span>
+                  <strong style="color:var(--terracotta);">-${item.pts} pts</strong>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /*************************************************************************
+     * 8. USER ACTIONS, DATE NAVIGATION, FAMILY MODES & MODALS
+     *************************************************************************/
+    function switchTab(t) { state.activeTab = t; saveState(); renderAll(); }
+    function stepDate(delta) {
+      const next = addDays(state.selectedDate, delta);
+      jumpToDate(next);
+    }
+    function jumpToDate(iso) {
+      if (!isValidISO(iso)) return;
+      const dt = parseISO(iso);
+      state.selectedDate = iso;
+      state.deepCleanMonth = dt.getMonth();
+      state.deepCleanYear = dt.getFullYear();
+      state.heatmapYear = dt.getFullYear();
+      saveState(); renderAll();
+    }
+    function jumpToToday() {
+      const todayIso = getTodayISO();
+      liveTodayISO = todayIso;
+      jumpToDate(todayIso);
+      showToast(`📍 Jumped to today (${formatNiceDate(todayIso)})`, 'sage');
+    }
+    function setMemberFilter(f) { state.memberFilter = f; renderAll(); }
+    function setScheduleMemberTab(t) { state.scheduleMemberTab = t; saveState(); renderAll(); }
+    function toggleAsthmaMode() {
+      state.asthmaMode = !state.asthmaMode; saveState(); renderAll();
+      showToast(state.asthmaMode ? 'Asthma Mode ON: 9yo dusty/strenuous tasks safely swapped' : 'Asthma Mode set to Standard', 'sage');
+    }
+    function toggleKidMode() {
+      state.kidMode = !state.kidMode; saveState(); renderAll();
+      showToast(state.kidMode ? 'Kid View ON! ✨' : 'Kid View Off');
+    }
+    function toggleBucket(bucket, key) { state[bucket][key] = !state[bucket][key]; saveState(); renderAll(); }
+
+    function toggleTaskDone(taskId, memberId, iso, pts) {
+      if (state.completed[taskId]?.done) {
+        delete state.completed[taskId];
+      } else {
+        state.completed[taskId] = { done: true, pts, memberId, date: iso };
+        if (state.kidMode && (memberId === '9yo' || memberId === '4yo')) triggerConfetti();
+      }
+      saveState(); renderAll();
+    }
+
+    function setFamilyDateMode(iso, modeId) {
+      state.familyDateModes[iso] = modeId;
+      MEMBERS.forEach(m => { delete state.memberDateModes[m.id][iso]; });
+      saveState(); closeModal(); renderAll();
+      const mode = getDayModeById(modeId);
+      const totalTasks = MEMBERS.reduce((sum, m) => sum + computeMemberWeekSchedule(m.id, iso).dayPlans[iso].tasks.length, 0);
+      showToast(`Whole Family (${formatShortDate(iso)}) → ${mode.emoji} ${mode.name} (${totalTasks} total tasks)`, 'sage');
+    }
+
+    function setMemberDateMode(memberId, iso, modeId) {
+      state.memberDateModes[memberId][iso] = modeId;
+      saveState(); closeModal(); renderAll();
+      const mode = getDayModeById(modeId);
+      const count = computeMemberWeekSchedule(memberId, iso).dayPlans[iso].tasks.length;
+      showToast(`${MEMBER_MAP[memberId].name} only (${formatShortDate(iso)}) → ${mode.emoji} ${mode.name} (${count} tasks)`, 'sage');
+    }
+
+    function setMemberWeekdayDefault(memberId, dow, modeId) {
+      state.memberWeekdayDefaults[memberId][dow] = modeId;
+      saveState(); renderAll();
+      showToast(`Updated ${MEMBER_MAP[memberId].name}'s default ${DAY_FULL[dow]}`, 'sage');
+    }
+
+    function clearMemberWeekOverrides(memberId) {
+      getWeekDates(state.selectedDate).forEach(d => {
+        delete state.memberDateModes[memberId][d.iso];
+        delete state.memberEvents[memberId][d.iso];
+      });
+      saveState(); renderAll();
+      showToast(`Reset ${MEMBER_MAP[memberId].name}'s week overrides`);
+    }
+
+    function clearWholeWeekOverrides() {
+      getWeekDates(state.selectedDate).forEach(d => {
+        delete state.familyDateModes[d.iso];
+        MEMBERS.forEach(m => {
+          delete state.memberDateModes[m.id][d.iso];
+          delete state.memberEvents[m.id][d.iso];
+        });
+      });
+      saveState(); renderAll();
+      showToast('Reset entire week to recurring defaults');
+    }
+
+    function removeMemberEvent(memberId, iso, evId) {
+      state.memberEvents[memberId][iso] = (state.memberEvents[memberId][iso] || []).filter(e => e.id !== evId);
+      saveState(); renderAll();
+    }
+
+    function hideOrDeleteTask(memberId, iso, taskId, isCustom) {
+      if (isCustom) {
+        state.memberCustomTasks[memberId][iso] = (state.memberCustomTasks[memberId][iso] || []).filter(t => t.id !== taskId);
+      } else {
+        state.hiddenTasks[taskId] = true;
+      }
+      saveState(); renderAll();
+      showToast(`Removed task from ${MEMBER_MAP[memberId].name}'s lane`);
+    }
+
+    function loadSampleBusyWeek() {
+      const weekDays = getWeekDates(state.selectedDate);
+      const [mon, tue, wed, thu, fri, sat, sun] = weekDays.map(d => d?.iso);
+
+      weekDays.forEach(d => {
+        delete state.familyDateModes[d.iso];
+        MEMBERS.forEach(m => {
+          delete state.memberDateModes[m.id][d.iso];
+          delete state.memberEvents[m.id][d.iso];
+        });
+      });
+
+      if (wed) state.familyDateModes[wed] = 'light';
+      if (fri) state.familyDateModes[fri] = 'host';
+      if (sat) state.familyDateModes[sat] = 'power';
+      if (sun) state.familyDateModes[sun] = 'free';
+
+      if (tue) {
+        state.memberDateModes.mom[tue] = 'custom-exam';
+        state.memberEvents.mom[tue] = [{ id: 's1', title: 'Exam / Test Day', icon: '📚', workloadEffect: 'p1' }];
+      }
+      if (thu) {
+        state.memberDateModes['9yo'][thu] = 'sick';
+        state.memberEvents['9yo'][thu] = [{ id: 's3', title: 'Asthma Recovery', icon: '🌬️', workloadEffect: 'recovery' }];
+      }
+
+      saveState(); renderAll();
+      showToast('Loaded Sample Busy Week: Wed Light, Fri Host, Sat Power, Sun Free + solo overrides!', 'sage');
+    }
+
+    // Modals
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+
+    function openQuickModeModal(memberId, iso) {
+      const m = MEMBER_MAP[memberId];
+      const cur = getEffectiveModeForMemberDate(memberId, iso, getDow(parseISO(iso)));
+      openModal(`
+        <h3 style="font-size:1.25rem;">${m.avatar} ${m.name}'s Day Mode — ${formatShortDate(iso)}</h3>
+        <p class="text-xs text-muted mt-1 mb-2">Pick a mode for <strong>${m.name} only</strong>, or apply it to the whole family.</p>
+        <div class="grid grid-2 mt-2">
+          ${getAllDayModes().map(md => {
+            const tgt = WORKLOAD_TARGETS[md.workload] || WORKLOAD_TARGETS.full;
+            return `
+              <button class="card-soft" style="text-align:left; background:${md.soft}; border:2px solid ${cur.id===md.id ? md.color : 'transparent'};"
+                onclick="setMemberDateMode('${memberId}', '${iso}', '${md.id}')">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm" style="color:${md.color};">${md.emoji} ${escHtml(md.name)}</span>
+                  <span class="text-xs font-bold">${tgt[memberId]} tasks</span>
+                </div>
+                <div class="text-xs text-muted mt-1">${escHtml(md.desc)}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 mt-3">
+          <button class="btn btn-sm btn-soft-sage" onclick="setFamilyDateMode('${iso}', '${cur.id}')">🏡 Apply ${cur.emoji} to Whole Family</button>
+          <button class="btn btn-sm" onclick="closeModal()">Close</button>
+        </div>
+      `);
+    }
+
+    function openAddEventModal(memberId, iso) {
+      const m = MEMBER_MAP[memberId];
+      openModal(`
+        <h3 style="font-size:1.25rem;">Add Personal Event for ${m.avatar} ${m.name}</h3>
+        <p class="text-xs text-muted mt-1 mb-2">${formatNiceDate(iso)} · Only impacts ${m.name}'s own lane.</p>
+        <div class="flex-col gap-3">
+          <div>
+            <label class="field-label">Event Title</label>
+            <input id="ev-title" class="input" placeholder="e.g., Late Work Shift, Bio Exam, Soccer, Playdate" />
+          </div>
+          <div class="grid grid-2">
+            <div>
+              <label class="field-label">Icon</label>
+              <select id="ev-icon" class="select">
+                <option value="💼">💼 Work / Shift</option>
+                <option value="📚">📚 Exam / Study</option>
+                <option value="⚽">⚽ Practice / Sports</option>
+                <option value="🎉">🎉 Gathering / Playdate</option>
+                <option value="🌬️">🌬️ Asthma / Health</option>
+                <option value="🧳">🧳 Travel / Away</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Impact on ${m.short}'s Chores</label>
+              <select id="ev-effect" class="select">
+                <option value="p1">Rest (2 Core P1 Only; shift P2)</option>
+                <option value="mvc">Light (1 Essential MVC Only)</option>
+                <option value="free">Free Day (Zero Chores)</option>
+                <option value="recovery">Recovery / Gentle Mode</option>
+                <option value="none">Note Only (Keep Current Load)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between mt-4">
+          <button class="btn" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveMemberEvent('${memberId}', '${iso}')">Save Event</button>
+        </div>
+      `);
+    }
+
+    function saveMemberEvent(memberId, iso) {
+      const title = document.getElementById('ev-title').value.trim();
+      if (!title) return;
+      const icon = document.getElementById('ev-icon').value;
+      const workloadEffect = document.getElementById('ev-effect').value;
+      if (!state.memberEvents[memberId][iso]) state.memberEvents[memberId][iso] = [];
+      state.memberEvents[memberId][iso].push({ id: 'ev-' + Date.now(), title, icon, workloadEffect });
+      saveState(); closeModal(); renderAll();
+      showToast(`Added event to ${MEMBER_MAP[memberId].name}'s schedule`, 'sage');
+    }
+
+    function openAddTaskModal(memberId, iso) {
+      const m = MEMBER_MAP[memberId];
+      openModal(`
+        <h3 style="font-size:1.25rem;">Add Task for ${m.avatar} ${m.name}</h3>
+        <p class="text-xs text-muted mt-1 mb-2">${formatNiceDate(iso)}</p>
+        <div class="flex-col gap-3">
+          <div>
+            <label class="field-label">Task Description</label>
+            <input id="tk-title" class="input" placeholder="e.g., Wipe dining table chairs" />
+          </div>
+          <div class="grid grid-3">
+            <div>
+              <label class="field-label">Priority</label>
+              <select id="tk-prio" class="select">
+                <option value="P1">P1 (5 pt)</option>
+                <option value="P2" selected>P2 (10 pt)</option>
+                <option value="P3">P3 (15 pt)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Minutes</label>
+              <input id="tk-mins" type="number" class="input" value="10" min="2" max="60" />
+            </div>
+            <div>
+              <label class="field-label">Room</label>
+              <select id="tk-room" class="select">
+                ${ROOMS.map(r => `<option value="${r.name}">${r.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between mt-4">
+          <button class="btn" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveCustomTask('${memberId}', '${iso}')">Add Task</button>
+        </div>
+      `);
+    }
+
+    function saveCustomTask(memberId, iso) {
+      const title = document.getElementById('tk-title').value.trim();
+      if (!title) return;
+      const priority = document.getElementById('tk-prio').value;
+      const mins = parseInt(document.getElementById('tk-mins').value, 10) || 10;
+      const room = document.getElementById('tk-room').value;
+      const pts = priority === 'P1' ? 5 : (priority === 'P2' ? 10 : 15);
+      if (!state.memberCustomTasks[memberId][iso]) state.memberCustomTasks[memberId][iso] = [];
+      state.memberCustomTasks[memberId][iso].push({
+        id: `${iso}-${memberId}-c-${Date.now()}`, title, priority, mins, room, pts, mvc: priority === 'P1', icon: '✨'
+      });
+      saveState(); closeModal(); renderAll();
+      showToast(`Added custom task to ${MEMBER_MAP[memberId].name}'s lane`, 'sage');
+    }
+
+    function openCustomDayModeModal() {
+      openModal(`
+        <h3 style="font-size:1.25rem;">Create Custom Day Type</h3>
+        <p class="text-xs text-muted mt-1 mb-2">Design your own family or individual day mode with exact workload scaling.</p>
+        <div class="flex-col gap-3">
+          <div>
+            <label class="field-label">Custom Day Name</label>
+            <input id="cd-name" class="input" placeholder="e.g., Soccer Saturday, Cozy Rainy Day" />
+          </div>
+          <div class="grid grid-2">
+            <div>
+              <label class="field-label">Emoji</label>
+              <select id="cd-emoji" class="select">
+                <option value="🌧️">🌧️ Cozy Rainy</option>
+                <option value="⚽">⚽ Sports</option>
+                <option value="📚">📚 Study / Exam</option>
+                <option value="🎂">🎂 Birthday / Holiday</option>
+                <option value="🌿">🌿 Slow Day</option>
+                <option value="✨">✨ Special Day</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Earthy Color</label>
+              <select id="cd-color" class="select">
+                <option value="#C46B48|#F7E8E1">Terracotta</option>
+                <option value="#6B8269|#E9F0E8">Sage Green</option>
+                <option value="#D4A359|#FBF3E3">Warm Ochre</option>
+                <option value="#5C7C82|#E6EFF1">Slate Teal</option>
+                <option value="#B8836B|#F5EAE4">Dusty Clay</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Family Workload Level</label>
+            <select id="cd-work" class="select">
+              <option value="free">Zero Chores / Free Day (0 tasks, streak protected)</option>
+              <option value="recovery">Ultra-Gentle Recovery (4 gentle tasks, streak protected)</option>
+              <option value="mvc">Light / MVC Essentials (4 tasks — 1 per person)</option>
+              <option value="p1">Rest / Core P1 Only (8 tasks — 2 per person)</option>
+              <option value="host">Guest / Host Prep (10 guest-zone tasks)</option>
+              <option value="p1p2">Moderate Routine (12 tasks — skips P3 polish)</option>
+              <option value="full">Standard Balanced (14 tasks — full routine)</option>
+              <option value="power">High-Output Power (21 tasks — deep clean + catch-up)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Short Description</label>
+            <input id="cd-desc" class="input" placeholder="Optional note for this day type" />
+          </div>
+        </div>
+        <div class="flex justify-between mt-4">
+          <button class="btn" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveCustomDayMode()">Save Day Type</button>
+        </div>
+      `);
+    }
+
+    function saveCustomDayMode() {
+      const name = document.getElementById('cd-name').value.trim();
+      if (!name) return;
+      const emoji = document.getElementById('cd-emoji').value;
+      const [color, soft] = document.getElementById('cd-color').value.split('|');
+      const workload = document.getElementById('cd-work').value;
+      const desc = document.getElementById('cd-desc').value.trim() || 'Custom family day mode.';
+      state.customDayModes.push({
+        id: 'custom-' + Date.now(), name, emoji, color, soft, workload,
+        protectsStreak: ['free','mvc','p1','recovery','host'].includes(workload), desc
+      });
+      saveState(); closeModal(); renderAll();
+      showToast(`Created custom day type "${name}"!`, 'sage');
+    }
+
+    function deleteCustomDayMode(id) {
+      state.customDayModes = state.customDayModes.filter(m => m.id !== id);
+      saveState(); renderAll();
+      showToast('Deleted custom day type');
+    }
+
+    function openCustomRewardModal() {
+      openModal(`
+        <h3 style="font-size:1.25rem;">Add Custom Family Reward</h3>
+        <div class="flex-col gap-3 mt-2">
+          <div><label class="field-label">Reward Title</label><input id="rw-title" class="input" placeholder="e.g., Sunday Pancake Breakfast" /></div>
+          <div class="grid grid-3">
+            <div><label class="field-label">Points</label><input id="rw-pts" type="number" class="input" value="200" /></div>
+            <div><label class="field-label">For Who</label><select id="rw-who" class="select"><option>Family</option><option>Parents</option><option>Kids</option></select></div>
+            <div><label class="field-label">Cost</label><select id="rw-cost" class="select"><option>Zero-Cost</option><option>Low ($10–$30)</option><option>Splurge ($50+)</option></select></div>
+          </div>
+        </div>
+        <div class="flex justify-between mt-4">
+          <button class="btn" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-accent" onclick="saveCustomReward()">Save Reward</button>
+        </div>
+      `);
+    }
+
+    function saveCustomReward() {
+      const title = document.getElementById('rw-title').value.trim();
+      if (!title) return;
+      state.rewards.unshift({
+        id: 'rw-' + Date.now(), tier: 'Custom', title,
+        pts: parseInt(document.getElementById('rw-pts').value, 10) || 200,
+        forWho: document.getElementById('rw-who').value,
+        cost: document.getElementById('rw-cost').value
+      });
+      saveState(); closeModal(); renderAll();
+      showToast('Added custom reward!', 'sage');
+    }
+
+    function redeemReward(id) {
+      const r = state.rewards.find(x => x.id === id);
+      if (!r || calculateStats().availablePts < r.pts) return;
+      state.spentPoints = (state.spentPoints || 0) + r.pts;
+      state.redeemed.unshift({ id: r.id, title: r.title, pts: r.pts, date: new Date().toLocaleDateString() });
+      saveState(); triggerConfetti(); renderAll();
+      showToast(`🎉 Redeemed: ${r.title}!`, 'sage');
+    }
+
+    function openBackupModal() {
+      const jsonStr = JSON.stringify(state);
+      openModal(`
+        <h3 style="font-size:1.25rem;">Backup, Restore &amp; Reset</h3>
+        <p class="text-xs text-muted mt-1 mb-2">Export all historical tasks, schedules, custom day types, and reward points as JSON.</p>
+        <div class="flex gap-2 mb-2">
+          <button class="btn btn-primary" style="flex:1;" onclick="downloadBackup()">⬇ Download JSON</button>
+          <button class="btn" style="flex:1;" onclick="copyBackup()">📋 Copy JSON</button>
+        </div>
+        <textarea id="bk-box" class="input" rows="5" style="font-family:monospace; font-size:0.72rem;">${escHtml(jsonStr)}</textarea>
+        <div class="flex flex-wrap justify-between gap-2 mt-3">
+          <button class="btn btn-accent" onclick="restoreBackup()">⬆ Restore JSON</button>
+          <button class="btn btn-soft-terra" onclick="resetAllData()">↺ Reset All Data</button>
+          <button class="btn" onclick="closeModal()">Close</button>
+        </div>
+      `);
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `hearth-rhythm-backup-${getTodayISO()}.json`; a.click();
+      URL.revokeObjectURL(url); showToast('Backup downloaded!', 'sage');
+    }
+    function copyBackup() {
+      const box = document.getElementById('bk-box'); box.select(); document.execCommand('copy');
+      showToast('Copied JSON to clipboard!', 'sage');
+    }
+    function restoreBackup() {
+      try {
+        const parsed = JSON.parse(document.getElementById('bk-box').value);
+        const def = createDefaultState();
+        const todayIso = getTodayISO();
+        const todayDt = parseISO(todayIso);
+        state = {
+          ...def,
+          ...parsed,
+          selectedDate: todayIso,
+          deepCleanMonth: todayDt.getMonth(),
+          deepCleanYear: todayDt.getFullYear(),
+          heatmapYear: todayDt.getFullYear(),
+          familyDateModes: { ...(parsed.familyDateModes || {}) },
+          memberWeekdayDefaults: { ...def.memberWeekdayDefaults, ...(parsed.memberWeekdayDefaults || {}) },
+          memberDateModes: { ...def.memberDateModes, ...(parsed.memberDateModes || {}) },
+          memberEvents: { ...def.memberEvents, ...(parsed.memberEvents || {}) },
+          memberCustomTasks: { ...def.memberCustomTasks, ...(parsed.memberCustomTasks || {}) }
+        };
+        saveState(); closeModal(); renderAll(); showToast('Restored family data & synced to today!', 'sage');
+      } catch (e) { showToast('Invalid JSON format', 'terra'); }
+    }
+    function resetAllData() {
+      state = createDefaultState(); saveState(); closeModal(); renderAll();
+      showToast('Reset to clean defaults synced to today');
+    }
+
+    // Toast & Confetti
+    function showToast(msg, cls = '') {
+      const wrap = document.getElementById('toast-wrap');
+      const d = document.createElement('div');
+      d.className = `toast ${cls}`; d.textContent = msg;
+      wrap.appendChild(d);
+      setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 250); }, 3000);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ['#C46B48', '#6B8269', '#D4A359', '#5C7C82', '#B8836B'];
+      const pts = Array.from({ length: 50 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 13,
+        vy: Math.random() * -11 - 3,
+        s: Math.random() * 7 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let f = 0;
+      (function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.35; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); });
+        if (++f < 70) requestAnimationFrame(loop);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      })();
+    }
+
+    window.onload = function () {
+      liveTodayISO = getTodayISO();
+      renderAll();
+      startLiveDateWatchers();
+    };
+  </script>
+</body>
+</html>
